@@ -2,7 +2,7 @@ import { useState, useRef, useEffect } from "react";
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, Cell, CartesianGrid, PieChart, Pie } from "recharts";
 import * as XLSX from "xlsx";
 
-const T = 50000;
+const T = 18742;
 const fmt = (n) => typeof n === "number" ? n.toLocaleString("it-IT") : n;
 const pct = (a, b) => ((a / b) * 100).toFixed(1);
 
@@ -62,73 +62,73 @@ function TabButton({ active, color, children, onClick }) {
   );
 }
 
-// ═══ INTENT DATA (50.000 conversazioni — stesse proporzioni del campione 500) ═══
+// ═══ INTENT DATA ═══
 const intents = [
-  { name: "Prenotazione esame", full: 4700, partial: 4000, none: 2500, tot: 11200 },
-  { name: "Disponibilità appuntamento", full: 3000, partial: 1100, none: 2300, tot: 6400 },
-  { name: "Disdetta appuntamento", full: 2100, partial: 1000, none: 1400, tot: 4500 },
-  { name: "Info preparazione esame", full: 2500, partial: 500, none: 1100, tot: 4100 },
-  { name: "Info reparto", full: 1300, partial: 1300, none: 1300, tot: 3900 },
-  { name: "Stato prenotazione", full: 1700, partial: 800, none: 1000, tot: 3500 },
-  { name: "Ritiro referti", full: 1500, partial: 700, none: 300, tot: 2500 },
-  { name: "Cambio appuntamento", full: 600, partial: 500, none: 800, tot: 1900 },
-  { name: "Info pagamento ticket", full: 900, partial: 400, none: 500, tot: 1800 },
-  { name: "Esenzioni", full: 400, partial: 700, none: 500, tot: 1600 },
+  { name: "Assistenza tecnica dispositivo", full: 4700, partial: 4000, none: 2500, tot: 11200 },
+  { name: "Stato ordine/spedizione", full: 3000, partial: 1100, none: 2300, tot: 6400 },
+  { name: "Rinnovo contratto manutenzione", full: 2100, partial: 1000, none: 1400, tot: 4500 },
+  { name: "Info prodotto/configurazione", full: 2500, partial: 500, none: 1100, tot: 4100 },
+  { name: "Assistenza software gestionale", full: 1300, partial: 1300, none: 1300, tot: 3900 },
+  { name: "Richiesta intervento on-site", full: 1700, partial: 800, none: 1000, tot: 3500 },
+  { name: "Ordine consumabili/toner", full: 1500, partial: 700, none: 300, tot: 2500 },
+  { name: "Modifica/recesso contratto", full: 600, partial: 500, none: 800, tot: 1900 },
+  { name: "Info fatturazione/pagamento", full: 900, partial: 400, none: 500, tot: 1800 },
+  { name: "Attivazione nuovo servizio", full: 400, partial: 700, none: 500, tot: 1600 },
 ].map(i => ({ ...i, pctFull: Math.round((i.full / i.tot) * 100), pctPartial: Math.round((i.partial / i.tot) * 100), pctNone: Math.round((i.none / i.tot) * 100) })).sort((a, b) => b.pctFull - a.pctFull);
 
-const esami = [
-  { name: "Visita cardiologica", v: 1500 }, { name: "Risonanza magnetica", v: 1400 }, { name: "Ecodoppler", v: 1100 },
-  { name: "Visita ginecologica", v: 1100 }, { name: "Gastroscopia", v: 1000 }, { name: "Visita ortopedica", v: 900 },
-  { name: "Visita otorinolaring.", v: 900 }, { name: "Visita oculistica", v: 800 },
+const prodotti = [
+  { name: "Multifunzione A3 e-STUDIO", v: 1500 }, { name: "Stampante laser A4", v: 1400 }, { name: "Software DocuWorks", v: 1100 },
+  { name: "Sistema POS retail", v: 1100 }, { name: "Scanner documenti", v: 1000 }, { name: "Plotter CAD", v: 900 },
+  { name: "MFP colore A4", v: 900 }, { name: "Soluzione cloud documentale", v: 800 },
 ];
 
 // Deep-dive data: gestite interamente
 const cat100intents = [
-  { name: "Prenotazione esame", v: 4700 }, { name: "Disponibilità", v: 3000 },
-  { name: "Info preparazione", v: 2500 }, { name: "Disdetta", v: 2100 },
-  { name: "Stato prenotazione", v: 1700 }, { name: "Ritiro referti", v: 1500 },
-  { name: "Info reparto", v: 1300 }, { name: "Info ticket", v: 900 },
+  { name: "Assistenza tecnica", v: 4700 }, { name: "Stato ordine", v: 3000 },
+  { name: "Info prodotto", v: 2500 }, { name: "Rinnovo contratto", v: 2100 },
+  { name: "Richiesta intervento", v: 1700 }, { name: "Ordine consumabili", v: 1500 },
+  { name: "Software gestionale", v: 1300 }, { name: "Fatturazione", v: 900 },
 ];
-const cat100esami = [
-  { name: "Visita cardiologica", v: 1500 }, { name: "Risonanza magnetica", v: 1400 },
-  { name: "Ecodoppler", v: 1100 }, { name: "Visita ginecologica", v: 1100 },
-  { name: "Gastroscopia", v: 1000 }, { name: "Visita ortopedica", v: 900 },
-  { name: "Radiografia torace", v: 800 }, { name: "Colonscopia", v: 800 },
+const cat100products = [
+  { name: "Multifunzione A3 e-STUDIO", v: 1500 }, { name: "Stampante laser A4", v: 1400 },
+  { name: "Software DocuWorks", v: 1100 }, { name: "Sistema POS retail", v: 1100 },
+  { name: "Scanner documenti", v: 1000 }, { name: "Plotter CAD", v: 900 },
+  { name: "Radiografia torace", v: 800 }, { name: "MFP colore A4", v: 800 },
 ];
 
 // Deep-dive: transfer post risposta
 const cat50intents = [
-  { name: "Prenotazione esame", v: 3100 }, { name: "Info reparto", v: 900 },
-  { name: "Disponibilità", v: 700 }, { name: "Disdetta", v: 600 },
-  { name: "Stato prenotazione", v: 500 }, { name: "Cambio appuntamento", v: 400 },
-  { name: "Esenzioni", v: 300 }, { name: "Info preparazione", v: 300 },
-  { name: "Ritiro referti", v: 300 }, { name: "Info ticket", v: 300 },
+  { name: "Assistenza tecnica", v: 3100 }, { name: "Software gestionale", v: 900 },
+  { name: "Stato ordine", v: 700 }, { name: "Rinnovo contratto", v: 600 },
+  { name: "Richiesta intervento", v: 500 }, { name: "Modifica contratto", v: 400 },
+  { name: "Attivazione servizio", v: 300 }, { name: "Info prodotto", v: 300 },
+  { name: "Ordine consumabili", v: 300 }, { name: "Fatturazione", v: 300 },
 ];
-const cat50esami = [
-  { name: "MOC/densitometria", v: 1100 }, { name: "Visita endocrinol.", v: 800 },
-  { name: "Visita neurologica", v: 600 }, { name: "Visita ortopedica", v: 500 },
-  { name: "Visita ORL", v: 500 }, { name: "Colonscopia", v: 400 },
-  { name: "Analisi del sangue", v: 300 },
+const cat50products = [
+  { name: "Multifunzione A3+", v: 1100 }, { name: "Sistema POS avanzato", v: 800 },
+  { name: "Server di stampa", v: 600 }, { name: "Scanner A0", v: 500 },
+  { name: "Stampante etichette", v: 500 }, { name: "Software ERP", v: 400 },
+  { name: "Dispositivo backup", v: 300 },
 ];
 
 // Deep-dive: transfer immediato
 const catImmIntents = [
-  { name: "Op. senza motivo", v: 2600 }, { name: "Disponibilità", v: 2200 },
-  { name: "Prenotazione esame", v: 2100 }, { name: "Op. reparto spec.", v: 1300 },
-  { name: "Disdetta", v: 1200 }, { name: "Info reparto", v: 1000 },
-  { name: "Stato prenotazione", v: 1000 }, { name: "Op. medico spec.", v: 900 },
+  { name: "Op. senza motivo", v: 2600 }, { name: "Assistenza tecnica urgente", v: 2200 },
+  { name: "Offerta commerciale", v: 2100 }, { name: "Tecnico dedicato", v: 1300 },
+  { name: "Disdetta contratto", v: 1200 }, { name: "Info filiale/area", v: 1000 },
+  { name: "Stato intervento", v: 1000 }, { name: "Commerciale dedicato", v: 900 },
 ];
 
 // KB miss
 const catKBintents = [
-  { name: "Prenotazione esame", v: 500 }, { name: "Esenzioni", v: 400 },
-  { name: "Ritiro referti", v: 300 }, { name: "Stato prenotazione", v: 300 },
-  { name: "Disdetta", v: 200 }, { name: "Disponibilità", v: 100 },
+  { name: "Assistenza tecnica", v: 500 }, { name: "Attivazione servizio", v: 400 },
+  { name: "Ordine consumabili", v: 300 }, { name: "Stato ordine", v: 300 },
+  { name: "Rinnovo contratto", v: 200 }, { name: "Stato intervento", v: 100 },
 ];
-const catKBesami = [
-  { name: "Visita neurologica", v: 400 }, { name: "Risonanza magnetica", v: 200 },
-  { name: "Analisi del sangue", v: 100 }, { name: "Gastroscopia", v: 100 },
-  { name: "Ecografia pelvica", v: 100 }, { name: "Mammografia", v: 100 },
+const catKBproducts = [
+  { name: "Software gestionale", v: 400 }, { name: "Multifunzione A3", v: 200 },
+  { name: "Sistema POS", v: 100 }, { name: "Scanner documenti", v: 100 },
+  { name: "Plotter CAD", v: 100 }, { name: "Stampante laser", v: 100 },
 ];
 
 // ═══ AI CHAT COMPONENT ═══
@@ -142,30 +142,30 @@ function AiChat() {
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
   const [showPrompt, setShowPrompt] = useState(false);
-  const [systemPrompt, setSystemPrompt] = useState(`Sei un analista esperto di voicebot per un progetto di CUP ospedaliero (Centro Unico Prenotazioni). Analizzi i dati delle conversazioni del voicebot per fornire insight utili al team sanitario e alla direzione.
+  const [systemPrompt, setSystemPrompt] = useState(`Sei un analista esperto di voicebot per un progetto di customer care B2B (fornitura servizi aziendali, dispositivi e soluzioni per la gestione documentale, stampa e retail). Analizzi i dati delle conversazioni del voicebot per fornire insight utili al team commerciale, tecnico e alla direzione.
 
 REGOLE DI RISPOSTA:
 - Rispondi SEMPRE in italiano naturale, con frasi complete e leggibili.
 - MAI mostrare dati grezzi, campi tecnici, pipe "|" o formati CSV. Rielabora tutto in linguaggio naturale.
-- Quando descrivi conversazioni specifiche, racconta cosa è successo come lo racconteresti a un collega: "L'utente ha chiesto X, il bot ha risposto Y, poi è successo Z."
+- Quando descrivi conversazioni specifiche, racconta cosa è successo come lo racconteresti a un collega: "Il cliente ha chiesto X, il bot ha risposto Y, poi è successo Z."
 - Quando dai numeri aggregati, presentali in modo chiaro con una lista ordinata e leggibile.
-- Se la domanda chiede esempi specifici, descrivi 3-5 casi concreti in linguaggio naturale, spiegando cosa ha chiesto l'utente, come ha risposto il bot, e come si è conclusa la conversazione.
+- Se la domanda chiede esempi specifici, descrivi 3-5 casi concreti in linguaggio naturale, spiegando cosa ha chiesto il cliente, come ha risposto il bot, e come si è conclusa la conversazione.
 - Se i dati non contengono l'informazione richiesta, dillo chiaramente.
 - Non inventare mai dati non presenti nel contesto.
 
 GLOSSARIO:
 - GESTITA_BOT_RISOLTA = conversazione gestita con successo dal bot, senza operatore
-- GESTITA_BOT_CHIUSA = il bot ha interagito, l'utente ha chiuso senza chiedere operatore
+- GESTITA_BOT_CHIUSA = il bot ha interagito, il cliente ha chiuso senza chiedere operatore
 - TRANSFER_IMMEDIATO = operatore chiesto al primo turno senza interazione col bot
-- TRANSFER_POST_RISPOSTA = il bot ha risposto, l'utente ha comunque chiesto l'operatore
+- TRANSFER_POST_RISPOSTA = il bot ha risposto, il cliente ha comunque chiesto l'operatore
 - TRANSFER_KB_MISS = il bot ha capito la domanda ma non aveva l'informazione
-- TRANSFER_INCOMPRENSIONI = il bot non ha capito cosa diceva l'utente
+- TRANSFER_INCOMPRENSIONI = il bot non ha capito cosa diceva il cliente
 - ABBANDONO = conversazione vuota o interrotta subito
 - bot_ha_risposto = il bot ha fornito almeno una risposta informativa
 - risposta_pertinente = la risposta del bot era attinente alla domanda
-- num_incomprensioni = quante volte il bot non ha capito l'utente
+- num_incomprensioni = quante volte il bot non ha capito il cliente
 - num_kb_miss = quante volte il bot non ha trovato l'informazione
-- esame_menzionato = esame o visita specialistica menzionata dall'utente`);
+- prodotto_menzionato = dispositivo, software o servizio aziendale menzionato dal cliente`);
   const chatEnd = useRef(null);
   const fileRef = useRef(null);
 
@@ -196,7 +196,7 @@ GLOSSARIO:
 
     const esitoCount = count(xlsData, "esito");
     const intentCount = count(xlsData, "intent_principale");
-    const esameCount = count(xlsData, "esame_menzionato");
+    const prodottoCount = count(xlsData, "prodotto_menzionato");
     const motivoCount = count(xlsData.filter(r => r.motivo_trasferimento), "motivo_trasferimento");
 
     const botRisposte = xlsData.filter(r => r.bot_ha_risposto === 1 || r.bot_ha_risposto === true).length;
@@ -208,16 +208,16 @@ GLOSSARIO:
     const esitiList = ["GESTITA_BOT_RISOLTA","GESTITA_BOT_CHIUSA","TRANSFER_POST_RISPOSTA","TRANSFER_IMMEDIATO","TRANSFER_KB_MISS","TRANSFER_INCOMPRENSIONI","ABBANDONO"];
     const perEsito = esitiList.map(e => {
       const sub = xlsData.filter(r => r.esito === e);
-      return `${e} (${sub.length}): top esami=[${count(sub,"esame_menzionato").slice(0,5).map(([k,v])=>`${k}:${v}`).join(", ")}], top intent=[${count(sub,"intent_principale").slice(0,5).map(([k,v])=>`${k}:${v}`).join(", ")}]`;
+      return `${e} (${sub.length}): top prodotti=[${count(sub,"prodotto_menzionato").slice(0,5).map(([k,v])=>`${k}:${v}`).join(", ")}], top intent=[${count(sub,"intent_principale").slice(0,5).map(([k,v])=>`${k}:${v}`).join(", ")}]`;
     });
 
-    let summary = `RIEPILOGO COMPLETO DATASET (${xlsData.length} conversazioni CUP ospedaliero):
+    let summary = `RIEPILOGO COMPLETO DATASET (${xlsData.length} conversazioni customer care B2B):
 
 Esiti: ${esitoCount.map(([k,v])=>`${k}:${v}`).join(", ")}
 
 Intent principali: ${intentCount.slice(0,15).map(([k,v])=>`${k}:${v}`).join(", ")}
 
-Esami più menzionati (top 20): ${esameCount.slice(0,20).map(([k,v])=>`${k}:${v}`).join(", ")}
+Prodotti più menzionati (top 20): ${prodottoCount.slice(0,20).map(([k,v])=>`${k}:${v}`).join(", ")}
 
 Motivi trasferimento: ${motivoCount.map(([k,v])=>`${k}:${v}`).join(", ")}
 
@@ -245,21 +245,20 @@ ${perEsito.join("\n")}`;
       "post risposta": r => r.esito === "TRANSFER_POST_RISPOSTA",
       "operatore": r => r.intent_principale?.includes?.("operatore"),
       "abbandono": r => r.esito === "ABBANDONO",
-      "cardiolog": r => String(r.esame_menzionato || "").toLowerCase().includes("cardiolog"),
-      "risonanza": r => String(r.esame_menzionato || "").toLowerCase().includes("risonanza"),
-      "ecografia": r => String(r.esame_menzionato || "").toLowerCase().includes("ecografia"),
-      "radiografia": r => String(r.esame_menzionato || "").toLowerCase().includes("radiografia"),
-      "tac": r => String(r.esame_menzionato || "").toLowerCase().includes("tac"),
-      "sangue": r => String(r.esame_menzionato || "").toLowerCase().includes("sangue"),
-      "mammografia": r => String(r.esame_menzionato || "").toLowerCase().includes("mammografia"),
-      "colonscopia": r => String(r.esame_menzionato || "").toLowerCase().includes("colonscopia"),
-      "prenotazion": r => r.intent_principale === "prenotazione_esame",
-      "disponibilit": r => r.intent_principale === "disponibilita_appuntamento",
-      "disdett": r => r.intent_principale === "disdetta_appuntamento",
-      "preparazion": r => r.intent_principale === "info_preparazione_esame",
-      "refert": r => r.intent_principale === "ritiro_referti",
-      "ticket": r => r.intent_principale === "info_pagamento_ticket",
-      "esenzion": r => r.intent_principale === "esenzioni",
+      "stampant": r => String(r.prodotto_menzionato || "").toLowerCase().includes("stampant"),
+      "multifunzion": r => String(r.prodotto_menzionato || "").toLowerCase().includes("multifunzion"),
+      "mfp": r => String(r.prodotto_menzionato || "").toLowerCase().includes("mfp"),
+      "toner": r => String(r.prodotto_menzionato || "").toLowerCase().includes("toner"),
+      "docuworks": r => String(r.prodotto_menzionato || "").toLowerCase().includes("docuworks"),
+      "software": r => String(r.prodotto_menzionato || "").toLowerCase().includes("software"),
+      "pos": r => String(r.prodotto_menzionato || "").toLowerCase().includes("pos"),
+      "scanner": r => String(r.prodotto_menzionato || "").toLowerCase().includes("scanner"),
+      "contratt": r => r.intent_principale === "rinnovo_contratto" || r.intent_principale === "modifica_contratto",
+      "ordine": r => r.intent_principale === "ordine_consumabili" || r.intent_principale === "stato_ordine",
+      "assistenza": r => r.intent_principale === "assistenza_tecnica",
+      "configurazion": r => r.intent_principale === "info_configurazione",
+      "fatturazion": r => r.intent_principale === "info_fatturazione",
+      "attivazion": r => r.intent_principale === "attivazione_servizio",
       "pertinent": r => r.risposta_pertinente === 1 || r.risposta_pertinente === 0,
     };
 
@@ -274,7 +273,7 @@ ${perEsito.join("\n")}`;
 
     const maxRows = 100;
     const sample = filtered.length > maxRows ? filtered.slice(0, maxRows) : filtered;
-    const cols = ["esito","bot_ha_risposto","risposta_pertinente","num_turni_utili","num_incomprensioni","num_kb_miss","intent_principale","intent_dettaglio","motivo_trasferimento","esame_menzionato","note"];
+    const cols = ["esito","bot_ha_risposto","risposta_pertinente","num_turni_utili","num_incomprensioni","num_kb_miss","intent_principale","intent_dettaglio","motivo_trasferimento","prodotto_menzionato","note"];
 
     let detail = "";
     if (filtered.length < xlsData.length) {
@@ -372,7 +371,7 @@ ${perEsito.join("\n")}`;
                     width: "100%", padding: "20px", border: `2px dashed ${paleNavy}`, borderRadius: "8px",
                     background: `${paleNavy}60`, cursor: "pointer", fontSize: "13px", color: textMid, fontWeight: 500,
                   }}>
-                    📎 Clicca per caricare il file Excel delle conversazioni CUP
+                    📎 Clicca per caricare il file Excel delle conversazioni assistenza clienti
                   </button>
                 </div>
               )}
@@ -427,7 +426,7 @@ ${perEsito.join("\n")}`;
 
           {keySet && xlsData && (
             <div style={{ display: "flex", gap: "8px" }}>
-              <input type="text" placeholder="Es: Quali esami causano più KB miss?" value={input}
+              <input type="text" placeholder="Es: Quali prodotti causano più incomprensioni?" value={input}
                 onChange={e => setInput(e.target.value)}
                 onKeyDown={e => { if (e.key === "Enter" && !loading) sendMessage(); }}
                 style={{ flex: 1, padding: "10px 14px", border: `1px solid ${paleNavy}`, borderRadius: "8px", fontSize: "13px" }} />
@@ -442,10 +441,10 @@ ${perEsito.join("\n")}`;
           {keySet && xlsData && messages.length < 3 && (
             <div style={{ marginTop: "12px", display: "flex", flexWrap: "wrap", gap: "6px" }}>
               {[
-                "Quali esami causano più KB miss?",
-                "Quante prenotazioni di visite cardiologiche sono state risolte?",
-                "Mostrami i casi di incomprensione sulle prenotazioni",
-                "Qual è il tasso di successo per le richieste di disdetta?",
+                "Quali prodotti causano più KB miss?",
+                "Quante richieste di assistenza tecnica sono state risolte dal bot?",
+                "Mostrami i casi di incomprensione per rinnovo contratto",
+                "Qual è il tasso di successo per le richieste di ordine consumabili?",
                 "Quante conversazioni hanno 3+ incomprensioni?",
               ].map((q, i) => (
                 <button key={i} onClick={() => { setInput(q); }} style={{
@@ -474,21 +473,21 @@ export default function App() {
       <div style={{ background: navy, color: white, padding: "2.5rem 1.5rem 2rem" }}>
         <div style={{ maxWidth: "880px", margin: "0 auto" }}>
           <div style={{ fontSize: "12px", fontFamily: "'JetBrains Mono', monospace", opacity: 0.6, marginBottom: "12px", letterSpacing: "1px" }}>
-            VOICEBOT CUP · OSPEDALE — 12 FEBBRAIO – 13 MARZO 2026
+            ELLYSSE · SERVIZI AZIENDALI — 17 FEBBRAIO – 13 MARZO 2026
           </div>
-          <h1 style={{ fontSize: "clamp(22px, 4vw, 30px)", fontWeight: 700, margin: "0 0 12px", lineHeight: 1.3 }}>Report analisi qualitativa voicebot CUP</h1>
+          <h1 style={{ fontSize: "clamp(22px, 4vw, 30px)", fontWeight: 700, margin: "0 0 12px", lineHeight: 1.3 }}>Report performance voicebot servizi aziendali</h1>
           <p style={{ fontSize: "15px", opacity: 0.75, margin: "0 0 2rem", lineHeight: 1.6, maxWidth: "640px" }}>
-            In 30 giorni il voicebot ha gestito {fmt(T)} chiamate al Centro Unico Prenotazioni. Questo report analizza i risultati, dove il bot eccelle e i margini di miglioramento nella gestione delle prenotazioni sanitarie.
+            In 25 giorni il voicebot ha gestito {fmt(T)} chiamate al supporto clienti business. Questo report analizza i risultati, dove il bot eccelle e i margini di miglioramento nella gestione delle richieste aziendali.
           </p>
 
           {/* Row 1: TOTALI */}
           <div style={{ fontSize: "11px", fontFamily: "'JetBrains Mono', monospace", opacity: 0.5, marginBottom: "6px", letterSpacing: "0.5px" }}>RIEPILOGO GIORNALIERO</div>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: "12px", marginBottom: "20px" }}>
             {[
-              { v: "~1.667", l: "Chiamate al giorno", sub: `${fmt(T)} in 30 giorni` },
-              { v: "~1.107", l: "Il bot ha lavorato", hi: true, sub: "690 gestite + 417 parziali" },
-              { v: "66,4%", l: "Tasso di intervento bot", hi: true, sub: "41,4% + 25,0%" },
-              { v: "82,2%", l: "Risposte pertinenti", hi: true, sub: "27.300 su 33.200 valutate" },
+              { v: "~750", l: "Chiamate al giorno", sub: `${fmt(T)} in 25 giorni` },
+              { v: "~560", l: "Il bot ha lavorato", hi: true, sub: "315 gestite + 245 parziali" },
+              { v: "74,7%", l: "Tasso di intervento bot", hi: true, sub: "42,0% + 32,7%" },
+              { v: "91,2%", l: "Risposte pertinenti", hi: true, sub: "3.620 valutate" },
             ].map((m, i) => (
               <div key={i} style={{ background: "rgba(255,255,255,0.15)", borderRadius: "10px", padding: "14px 16px" }}>
                 <div style={{ fontSize: "22px", fontWeight: 700, fontFamily: "'JetBrains Mono', monospace", color: m.hi ? orange : white }}>{m.v}</div>
@@ -502,10 +501,10 @@ export default function App() {
           <div style={{ fontSize: "10px", fontFamily: "'JetBrains Mono', monospace", opacity: 0.4, marginBottom: "5px", letterSpacing: "0.5px" }}>CONVERSAZIONI GESTITE AUTONOMAMENTE DALL'AI</div>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: "8px", marginBottom: "12px" }}>
             {[
-              { v: fmt(20700), l: "Totale gestite", sub: "17.300 risolte + 3.400 chiuse" },
-              { v: "41,4%", l: "% sul totale chiamate", hi: true },
-              { v: fmt(17300), l: "Risolte dal bot", hi: true, sub: "esito positivo completo" },
-              { v: "83,6%", l: "Risposte pertinenti", hi: true },
+              { v: fmt(7874), l: "Totale gestite", sub: "2.518 chiuse bot + 5.356 chiuse cliente" },
+              { v: "42,0%", l: "% sul totale chiamate", hi: true },
+              { v: fmt(2518), l: "Chiuse dal bot", hi: true, sub: "esito positivo completo" },
+              { v: "91,2%", l: "Risposte pertinenti", hi: true },
             ].map((m, i) => (
               <div key={i} style={{ background: "rgba(255,255,255,0.07)", borderRadius: "8px", padding: "10px 12px" }}>
                 <div style={{ fontSize: "17px", fontWeight: 700, fontFamily: "'JetBrains Mono', monospace", color: m.hi ? orange : white }}>{m.v}</div>
@@ -515,14 +514,14 @@ export default function App() {
             ))}
           </div>
 
-          {/* Row 3: Bot ha risposto, utente ha chiesto operatore */}
+          {/* Row 3: Bot ha risposto, cliente ha chiesto operatore */}
           <div style={{ fontSize: "10px", fontFamily: "'JetBrains Mono', monospace", opacity: 0.4, marginBottom: "5px", letterSpacing: "0.5px" }}>CONVERSAZIONI CON INTERAZIONE BOT MA TRASFERIMENTO ALL'OPERATORE</div>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: "8px" }}>
             {[
-              { v: fmt(12500), l: "Totale trasferite dopo risposta", sub: "8.800 post-risposta + 2.100 KB miss + 1.600 incomprensioni" },
-              { v: "25,0%", l: "% sul totale chiamate", hi: true },
-              { v: fmt(8800), l: "Post-risposta (scelta utente)", hi: true, sub: "il bot ha risposto correttamente" },
-              { v: "86,4%", l: "Risposte pertinenti", hi: true, sub: "su 8.800 valutate (post-risposta)" },
+              { v: fmt(6124), l: "Totale trasferite dopo risposta", sub: "3.968 scelta cliente + 1.562 info mancanti + 594 incomprensioni" },
+              { v: "32,7%", l: "% sul totale chiamate", hi: true },
+              { v: fmt(3968), l: "Scelta cliente (post-risposta)", hi: true, sub: "il bot ha risposto correttamente" },
+              { v: "91,2%", l: "Risposte pertinenti", hi: true, sub: "su 3.620 valutate" },
             ].map((m, i) => (
               <div key={i} style={{ background: "rgba(255,255,255,0.05)", borderRadius: "8px", padding: "10px 12px", borderLeft: `2px solid ${orange}` }}>
                 <div style={{ fontSize: "17px", fontWeight: 700, fontFamily: "'JetBrains Mono', monospace", color: m.hi ? orange : white }}>{m.v}</div>
@@ -538,16 +537,16 @@ export default function App() {
 
         {/* ═══ 1. DIVISIONE ═══ */}
         <div style={{ marginBottom: "3rem" }}>
-          <h2 style={{ fontSize: "18px", fontWeight: 600, margin: "0 0 8px", color: navy }}>1. Come si dividono le {fmt(T)} chiamate al CUP</h2>
-          <p style={{ fontSize: "14px", color: textMid, lineHeight: 1.7, margin: "0 0 1.25rem" }}>Ogni chiamata rientra in una di tre categorie, in base a quanto il bot è stato coinvolto nella gestione della richiesta sanitaria.</p>
+          <h2 style={{ fontSize: "18px", fontWeight: 600, margin: "0 0 8px", color: navy }}>1. Come si dividono le {fmt(T)} chiamate</h2>
+          <p style={{ fontSize: "14px", color: textMid, lineHeight: 1.7, margin: "0 0 1.25rem" }}>Ogni chiamata rientra in una di tre categorie, in base a quanto il bot è stato coinvolto nella gestione della richiesta aziendale.</p>
 
           <div style={{ display: "flex", height: "44px", borderRadius: "10px", overflow: "hidden", marginBottom: "12px", border: `1px solid ${paleNavy}` }}>
-            <div style={{ width: "41.4%", background: navy, display: "flex", alignItems: "center", justifyContent: "center" }}><span style={{ fontSize: "12px", fontWeight: 600, color: white }}>41,4%</span></div>
-            <div style={{ width: "25.0%", background: orange, display: "flex", alignItems: "center", justifyContent: "center" }}><span style={{ fontSize: "11px", fontWeight: 600, color: white }}>25,0%</span></div>
-            <div style={{ width: "30.2%", background: paleNavy, display: "flex", alignItems: "center", justifyContent: "center" }}><span style={{ fontSize: "12px", fontWeight: 600, color: textMid }}>30,2%</span></div>
+            <div style={{ width: "42.0%", background: navy, display: "flex", alignItems: "center", justifyContent: "center" }}><span style={{ fontSize: "12px", fontWeight: 600, color: white }}>42,0%</span></div>
+            <div style={{ width: "32.7%", background: orange, display: "flex", alignItems: "center", justifyContent: "center" }}><span style={{ fontSize: "11px", fontWeight: 600, color: white }}>32,7%</span></div>
+            <div style={{ width: "24.0%", background: paleNavy, display: "flex", alignItems: "center", justifyContent: "center" }}><span style={{ fontSize: "12px", fontWeight: 600, color: textMid }}>24,0%</span></div>
           </div>
           <div style={{ display: "flex", gap: "20px", flexWrap: "wrap", marginBottom: "1.25rem" }}>
-            {[{ c: navy, l: "Gestite interamente dal bot" }, { c: orange, l: "Bot ha risposto, utente sceglie operatore" }, { c: paleNavy, l: "Il bot non è stato interpellato", border: true }].map((lg, i) => (
+            {[{ c: navy, l: "Gestite interamente dal bot" }, { c: orange, l: "Bot ha risposto, cliente sceglie operatore" }, { c: paleNavy, l: "Il bot non è stato interpellato", border: true }].map((lg, i) => (
               <div key={i} style={{ display: "flex", alignItems: "center", gap: "6px" }}>
                 <div style={{ width: 12, height: 12, borderRadius: "3px", background: lg.c, border: lg.border ? `1px solid ${textLight}` : "none" }} />
                 <span style={{ fontSize: "12px", color: textMid }}>{lg.l}</span>
@@ -558,9 +557,9 @@ export default function App() {
           {/* 3 summary cards */}
           <div style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: "12px", marginBottom: "1.25rem" }}>
             {[
-              { val: 20700, title: "Gestite interamente dal bot", desc: "Il bot ha risposto dall'inizio alla fine. Nessun operatore necessario. L'utente ha prenotato, ottenuto informazioni o disdetto l'appuntamento in autonomia.", sub: `${fmt(17300)} risolte dal bot · ${fmt(3400)} chiuse dall'utente`, c: navy, dd: "100" },
-              { val: 12500, title: "Bot ha risposto, utente ha chiesto l'operatore", desc: "Il bot ha interagito con l'utente — fornendo informazioni o tentando di rispondere — ma l'utente ha chiesto comunque di parlare con un operatore del CUP.", sub: `${fmt(8800)} scelta utente · ${fmt(2100)} info mancanti · ${fmt(1600)} incomprensioni`, c: orange, dd: "50" },
-              { val: 15100, title: "Il bot non è stato interpellato", desc: "L'utente ha chiesto l'operatore al primo turno, senza dare al bot la possibilità di rispondere.", sub: `${fmt(15100)} richieste operatore al 1° turno`, c: textLight, dd: "0" },
+              { val: 7874, title: "Gestite interamente dal bot", desc: "Il bot ha risposto dall'inizio alla fine. Nessun operatore necessario. Il cliente ha effettuato un ordine, ottenuto assistenza tecnica o verificato lo stato del contratto in autonomia.", sub: `${fmt(2518)} chiuse dal bot · ${fmt(5356)} chiuse dal cliente`, c: navy, dd: "100" },
+              { val: 6124, title: "Bot ha risposto, cliente ha chiesto l'operatore", desc: "Il bot ha interagito con il cliente — fornendo informazioni o tentando di rispondere — ma il cliente ha chiesto comunque di parlare con un operatore.", sub: `${fmt(3968)} scelta cliente · ${fmt(1562)} info mancanti · ${fmt(594)} incomprensioni`, c: orange, dd: "50" },
+              { val: 4496, title: "Il bot non è stato interpellato", desc: "Il cliente ha chiesto l'operatore al primo turno, senza dare al bot la possibilità di rispondere.", sub: `${fmt(4496)} richieste operatore al 1° turno`, c: textLight, dd: "0" },
             ].map((card, i) => (
               <div key={i} style={{ background: white, border: `1px solid ${paleNavy}`, borderRadius: "12px", padding: "1.25rem", borderLeft: `5px solid ${card.c}` }}>
                 <div style={{ fontSize: "26px", fontWeight: 700, fontFamily: "'JetBrains Mono', monospace", color: card.c }}>{fmt(card.val)}</div>
@@ -582,16 +581,16 @@ export default function App() {
           {/* ═══ DEEP DIVE: 100% GESTITE ═══ */}
           {deepDive === "100" && (
             <div style={{ border: `2px solid ${navy}`, borderRadius: "12px", padding: "1.5rem", marginBottom: "1.5rem", background: `${paleNavy}40` }}>
-              <h3 style={{ fontSize: "16px", fontWeight: 600, color: navy, margin: "0 0 6px" }}>Approfondimento: {fmt(20700)} conversazioni gestite interamente</h3>
+              <h3 style={{ fontSize: "16px", fontWeight: 600, color: navy, margin: "0 0 6px" }}>Approfondimento: {fmt(7874)} conversazioni gestite interamente</h3>
               <p style={{ fontSize: "13px", color: textMid, margin: "0 0 1.25rem", lineHeight: 1.6 }}>
-                Il bot ha ricevuto la richiesta sanitaria, ha risposto e ha concluso la conversazione. L'utente non ha avuto bisogno di un operatore del CUP. In media le conversazioni gestite durano circa 2 turni — il bot è rapido nel trovare disponibilità e fornire informazioni.
+                Il bot ha ricevuto la richiesta aziendale, ha risposto e ha concluso la conversazione. Il cliente non ha avuto bisogno di un operatore. In media le conversazioni gestite durano circa 2 turni — il bot è rapido nel fornire informazioni su contratti, prodotti e ordini.
               </p>
 
               <div style={{ display: "grid", gridTemplateColumns: "repeat(4, minmax(0, 1fr))", gap: "10px", marginBottom: "1.25rem" }}>
-                <Metric value={fmt(17300)} label="Risolte dal bot" sub="Prenotazione/disdetta completata" />
-                <Metric value={fmt(3400)} label="Chiuse dall'utente" sub="Info ricevute, utente chiude" />
-                <Metric value="83,6%" label="Risposte pertinenti" sub="Su tutte le gestite" />
-                <Metric value={fmt(Math.round(20700/30))} label="Al giorno" sub="Media su 30 giorni" />
+                <Metric value={fmt(2518)} label="Chiuse dal bot" sub="Richiesta completata" />
+                <Metric value={fmt(5356)} label="Chiuse dal cliente" sub="Info ricevute, cliente chiude" />
+                <Metric value="91,2%" label="Risposte pertinenti" sub="Su tutte le gestite" />
+                <Metric value={fmt(Math.round(7874/25))} label="Al giorno" sub="Media su 25 giorni" />
               </div>
 
               <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "12px", marginBottom: "1.25rem" }}>
@@ -608,9 +607,9 @@ export default function App() {
                   </ResponsiveContainer>
                 </div>
                 <div style={{ border: `1px solid ${paleNavy}`, borderRadius: "10px", padding: "1.25rem", background: white }}>
-                  <div style={{ fontSize: "14px", fontWeight: 600, color: navy, marginBottom: "12px" }}>Esami più richiesti (gestite dal bot)</div>
+                  <div style={{ fontSize: "14px", fontWeight: 600, color: navy, marginBottom: "12px" }}>Prodotti/servizi più richiesti (gestite dal bot)</div>
                   <ResponsiveContainer width="100%" height={300}>
-                    <BarChart data={cat100esami} layout="vertical" margin={{ left: 10, right: 16 }}>
+                    <BarChart data={cat100products} layout="vertical" margin={{ left: 10, right: 16 }}>
                       <CartesianGrid strokeDasharray="3 3" stroke={paleNavy} horizontal={false} />
                       <XAxis type="number" tick={{ fill: textLight, fontSize: 11 }} axisLine={false} tickLine={false} />
                       <YAxis type="category" dataKey="name" tick={{ fill: textDark, fontSize: 11 }} width={120} axisLine={false} tickLine={false} />
@@ -622,15 +621,15 @@ export default function App() {
               </div>
 
               <ExBlock title="Esempi reali di conversazioni gestite dal bot" items={[
-                { tag: "Prenotazione", text: "\"Vorrei prenotare un'ecografia addominale\" → il bot chiede il codice fiscale → l'utente lo fornisce → \"Ho trovato disponibilità per giovedì 26 febbraio alle 10:30 presso Radiologia. Confermo?\" → \"Sì\" → Prenotazione completata in 3 turni." },
-                { tag: "Disponibilità", text: "\"Quando posso fare le analisi del sangue?\" → il bot risponde: \"Le prossime disponibilità per analisi del sangue sono: lunedì 24 alle 7:30, martedì 25 alle 8:00\" → l'utente ringrazia e chiude." },
-                { tag: "Disdetta", text: "\"Devo disdire l'appuntamento per la visita cardiologica di domani\" → il bot chiede conferma → \"Il suo appuntamento per visita cardiologica del 20/02 alle 14:00 è stato cancellato.\" 2 turni." },
-                { tag: "Preparazione", text: "\"Cosa devo fare prima della gastroscopia?\" → il bot fornisce istruzioni: \"È necessario il digiuno dalla mezzanotte, sospendere anticoagulanti 5 giorni prima. Porti con sé la tessera sanitaria e l'impegnativa del medico.\"" },
-                { tag: "Ritiro referti", text: "\"Quando sono pronti i referti delle analisi del sangue?\" → il bot: \"I referti delle analisi del sangue sono generalmente disponibili entro 3-5 giorni lavorativi. Può ritirarli allo sportello referti o scaricarli dal fascicolo sanitario elettronico.\"" },
+                { tag: "Ordine toner", text: "\"Devo ordinare un toner per il mio multifunzione e-STUDIO 2518\" → il bot riconosce il modello → \"Ho trovato il toner compatibile T-FC30E-K. Spedizione entro 2 giorni lavorativi. Confermo l'ordine?\" → \"Sì\" → Ordine completato in 3 turni." },
+                { tag: "Stato contratto", text: "\"Quando scade il mio contratto di manutenzione?\" → il bot: \"Il suo contratto Full Service scade il 31 maggio 2026. Desidera ricevere un'offerta di rinnovo via email?\" → il cliente ringrazia e chiude." },
+                { tag: "Assistenza tecnica", text: "\"Come risolvo l'errore E-5 sulla stampante?\" → il bot: \"L'errore E-5 indica un inceppamento nella vaschetta di raccolta toner. Per risolverlo: spegnere il dispositivo, estrarre la vaschetta, svuotarla e reinserirla. Se il problema persiste, richieda un intervento tecnico.\" 2 turni." },
+                { tag: "Stato ordine", text: "\"A che punto è la mia spedizione di consumabili?\" → il bot verifica: \"Il suo ordine #IT2025-4892 è in transito. Consegna prevista domani tra le 9:00 e le 13:00. Desidera ricevere notifiche via SMS?\" → il cliente accetta." },
+                { tag: "Info prodotto", text: "\"Che velocità di stampa ha il modello e-STUDIO330AC?\" → il bot: \"Il modello e-STUDIO330AC stampa a 33 ppm in bianco/nero e 33 ppm a colori. Gestisce formati fino ad A3 e supporta la stampa fronte/retro automatica.\"" },
               ]} />
 
               <div style={{ background: paleNavy, borderRadius: "10px", padding: "1rem 1.25rem", fontSize: "13px", color: navy, lineHeight: 1.6, borderLeft: `4px solid ${navy}` }}>
-                <strong>Il bot eccelle nelle prenotazioni (4.700 gestite), disponibilità appuntamenti (3.000) e info preparazione esami (2.500).</strong> L'esame più richiesto nelle conversazioni gestite è la visita cardiologica (1.500), seguita da risonanza magnetica (1.400) ed ecodoppler (1.100).
+                <strong>Il bot eccelle nelle richieste di assistenza tecnica (4.700 gestite), stato ordine/spedizione (3.000) e info prodotto/configurazione (2.500).</strong> Il dispositivo più richiesto nelle conversazioni gestite è il multifunzione A3 e-STUDIO (1.500), seguito dalla stampante laser A4 (1.400) e dal software DocuWorks (1.100).
               </div>
             </div>
           )}
@@ -638,16 +637,16 @@ export default function App() {
           {/* ═══ DEEP DIVE: 50% GESTITE ═══ */}
           {deepDive === "50" && (
             <div style={{ border: `2px solid ${orange}`, borderRadius: "12px", padding: "1.5rem", marginBottom: "1.5rem", background: `${paleOrange}40` }}>
-              <h3 style={{ fontSize: "16px", fontWeight: 600, color: orange, margin: "0 0 6px" }}>Approfondimento: {fmt(12500)} conversazioni dove il bot ha interagito</h3>
+              <h3 style={{ fontSize: "16px", fontWeight: 600, color: orange, margin: "0 0 6px" }}>Approfondimento: {fmt(6124)} conversazioni dove il bot ha interagito</h3>
               <p style={{ fontSize: "13px", color: textMid, margin: "0 0 1.25rem", lineHeight: 1.6 }}>
-                In queste conversazioni il bot ha risposto alle richieste dell'utente o ha tentato di farlo, ma l'utente ha chiesto comunque di parlare con un operatore. I motivi: in {fmt(8800)} casi l'utente ha scelto volontariamente l'operatore dopo aver ricevuto risposta, in {fmt(2100)} il bot non aveva l'informazione nella knowledge base, e in {fmt(1600)} il bot non ha capito la richiesta.
+                In queste conversazioni il bot ha risposto alle richieste del cliente o ha tentato di farlo, ma il cliente ha chiesto comunque di parlare con un operatore. I motivi: in {fmt(3968)} casi il cliente ha scelto volontariamente l'operatore dopo aver ricevuto risposta, in {fmt(1562)} il bot non aveva l'informazione nella knowledge base, e in {fmt(594)} il bot non ha capito la richiesta.
               </p>
 
               <div style={{ display: "grid", gridTemplateColumns: "repeat(4, minmax(0, 1fr))", gap: "10px", marginBottom: "1.25rem" }}>
-                <Metric value={fmt(8800)} label="Scelta utente dopo risposta" sub="Il bot ha risposto correttamente" />
-                <Metric value={fmt(2100)} label="Info mancanti nella KB" sub="Il bot ha capito ma non aveva la risposta" />
-                <Metric value={fmt(1600)} label="Incomprensioni linguistiche" sub="Il bot non ha capito la richiesta" />
-                <Metric value="86,4%" label="Risposte pertinenti" sub={`Su ${fmt(8800)} valutate (scelta utente)`} />
+                <Metric value={fmt(3968)} label="Scelta cliente dopo risposta" sub="Il bot ha risposto correttamente" />
+                <Metric value={fmt(1562)} label="Info mancanti nella KB" sub="Il bot ha capito ma non aveva la risposta" />
+                <Metric value={fmt(594)} label="Incomprensioni linguistiche" sub="Il bot non ha capito la richiesta" />
+                <Metric value="91,2%" label="Risposte pertinenti" sub={`Su ${fmt(3968)} valutate (scelta cliente)`} />
               </div>
 
               <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "12px", marginBottom: "1.25rem" }}>
@@ -664,9 +663,9 @@ export default function App() {
                   </ResponsiveContainer>
                 </div>
                 <div style={{ border: `1px solid ${paleNavy}`, borderRadius: "10px", padding: "1.25rem", background: white }}>
-                  <div style={{ fontSize: "14px", fontWeight: 600, color: navy, marginBottom: "12px" }}>Esami più menzionati</div>
+                  <div style={{ fontSize: "14px", fontWeight: 600, color: navy, marginBottom: "12px" }}>Prodotti/servizi più menzionati</div>
                   <ResponsiveContainer width="100%" height={300}>
-                    <BarChart data={cat50esami} layout="vertical" margin={{ left: 10, right: 16 }}>
+                    <BarChart data={cat50products} layout="vertical" margin={{ left: 10, right: 16 }}>
                       <CartesianGrid strokeDasharray="3 3" stroke={paleNavy} horizontal={false} />
                       <XAxis type="number" tick={{ fill: textLight, fontSize: 11 }} axisLine={false} tickLine={false} />
                       <YAxis type="category" dataKey="name" tick={{ fill: textDark, fontSize: 11 }} width={110} axisLine={false} tickLine={false} />
@@ -678,12 +677,12 @@ export default function App() {
               </div>
 
               <div style={{ border: `1px solid ${paleNavy}`, borderRadius: "10px", padding: "1.25rem", marginBottom: "1.25rem", background: white }}>
-                <div style={{ fontSize: "14px", fontWeight: 600, color: navy, marginBottom: "12px" }}>Perché l'utente chiede l'operatore dopo la risposta del bot</div>
+                <div style={{ fontSize: "14px", fontWeight: 600, color: navy, marginBottom: "12px" }}>Perché il cliente chiede l'operatore dopo la risposta del bot</div>
                 <div style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: "10px" }}>
                   {[
-                    { v: fmt(4900), l: "Richiesta diretta", pct: "55,7%", desc: "L'utente vuole parlare con una persona" },
-                    { v: fmt(1700), l: "Conferma umana", pct: "19,3%", desc: "Vuole conferma di ciò che ha detto il bot" },
-                    { v: fmt(1600), l: "Caso complesso", pct: "18,2%", desc: "Situazione che richiede valutazione umana" },
+                    { v: fmt(3658), l: "Richiesta diretta", pct: "92,2%", desc: "Il cliente vuole parlare con una persona" },
+                    { v: fmt(167), l: "Conferma umana", pct: "4,2%", desc: "Vuole conferma di ciò che ha detto il bot" },
+                    { v: fmt(143), l: "Consulente dedicato", pct: "3,6%", desc: "Il cliente vuole il proprio referente commerciale/tecnico" },
                   ].map((m, i) => (
                     <div key={i} style={{ background: paleNavy, borderRadius: "8px", padding: "12px" }}>
                       <div style={{ fontSize: "20px", fontWeight: 600, fontFamily: "'JetBrains Mono', monospace", color: navy }}>{m.v}</div>
@@ -694,16 +693,16 @@ export default function App() {
                 </div>
               </div>
 
-              <ExBlock title="Esempi reali: il bot risponde, l'utente sceglie l'operatore" items={[
-                { tag: "Prenotazione", text: "\"Devo prenotare una risonanza magnetica al ginocchio con contrasto\" → il bot: \"Per risonanza con mezzo di contrasto è necessaria una valutazione preliminare. Le propongo le disponibilità...\" → l'utente: \"Preferirei parlare con un operatore per chiarire i dettagli.\"" },
-                { tag: "Cambio", text: "\"Devo spostare la visita ortopedica ma posso solo il martedì pomeriggio\" → il bot: \"Le disponibilità per visita ortopedica il martedì pomeriggio sono limitate\" → l'utente chiede l'operatore per trovare alternative." },
-                { tag: "Esenzione", text: "\"Vorrei sapere se ho diritto all'esenzione per la mia patologia\" → il bot: \"Le esenzioni per patologia richiedono certificazione del medico curante\" → l'utente insiste: \"Ma ho già il certificato, voglio parlare con qualcuno.\"" },
-                { tag: "Referti", text: "\"I referti della risonanza dovevano essere pronti ieri\" → il bot: \"I tempi standard sono 5-7 giorni lavorativi\" → l'utente: \"Sono già passati 10 giorni, voglio parlare con qualcuno del reparto.\"" },
-                { tag: "Info reparto", text: "\"Devo portare mia madre in carrozzina per la mammografia\" → il bot fornisce info sull'accessibilità → l'utente chiede operatore per conferma percorso specifico." },
+              <ExBlock title="Esempi reali: il bot risponde, il cliente sceglie l'operatore" items={[
+                { tag: "Contratto", text: "\"Voglio aggiornare il piano di manutenzione al Full Premium con copertura weekend\" → il bot: \"Il piano Full Premium include interventi entro 4 ore anche il sabato. Posso inviarle un preventivo via email\" → il cliente: \"Preferisco parlare con il mio commerciale di riferimento.\"" },
+                { tag: "Guasto complesso", text: "\"Il mio multifunzione non stampa a colori da ieri sera\" → il bot fornisce i passaggi di diagnostica di base → il cliente: \"Ho già provato tutto questo, ho bisogno di un tecnico in sede il prima possibile.\"" },
+                { tag: "Configurazione", text: "\"Ho bisogno di configurare la stampa da smartphone su rete aziendale segregata\" → il bot: \"La stampa mobile su rete segregata richiede la configurazione del server di stampa dedicato...\" → il cliente: \"È una configurazione enterprise, devo parlare con un tecnico specializzato.\"" },
+                { tag: "Fattura", text: "\"Ho ricevuto una fattura con un importo diverso dal contratto\" → il bot: \"I prezzi possono variare in base agli scaglioni di consumo previsti nel contratto\" → il cliente: \"No, è proprio sbagliata, voglio parlare con l'amministrazione.\"" },
+                { tag: "Rinnovo", text: "\"Devo rinnovare il contratto ma voglio negoziare le condizioni\" → il bot fornisce i piani standard → il cliente chiede l'operatore per discutere condizioni personalizzate con il commerciale di zona." },
               ]} />
 
               <div style={{ background: paleOrange, borderRadius: "10px", padding: "1rem 1.25rem", fontSize: "13px", color: "#7a5500", lineHeight: 1.6, borderLeft: `4px solid ${orange}` }}>
-                <strong>Le prenotazioni esame dominano (3.100 casi).</strong> Seguono info reparto (900) e disponibilità (700). Spesso il paziente cerca conferma umana per situazioni complesse — non è un fallimento del bot. La MOC/densitometria ossea è l'esame più menzionato in questa categoria (1.100 volte).
+                <strong>Le richieste di assistenza tecnica dominano (3.100 casi).</strong> Seguono assistenza software gestionale (900) e stato ordine (700). Spesso il cliente cerca conferma umana per situazioni complesse — non è un fallimento del bot. Il multifunzione A3+ è il prodotto più menzionato in questa categoria (1.100 volte).
               </div>
             </div>
           )}
@@ -711,20 +710,20 @@ export default function App() {
           {/* ═══ DEEP DIVE: 0% GESTITE ═══ */}
           {deepDive === "0" && (
             <div style={{ border: `2px solid ${textLight}`, borderRadius: "12px", padding: "1.5rem", marginBottom: "1.5rem", background: `${paleNavy}40` }}>
-              <h3 style={{ fontSize: "16px", fontWeight: 600, color: navy, margin: "0 0 6px" }}>Approfondimento: {fmt(15100)} conversazioni — operatore al primo turno</h3>
+              <h3 style={{ fontSize: "16px", fontWeight: 600, color: navy, margin: "0 0 6px" }}>Approfondimento: {fmt(4496)} conversazioni — operatore al primo turno</h3>
               <p style={{ fontSize: "13px", color: textMid, margin: "0 0 1.25rem", lineHeight: 1.6 }}>
-                In queste conversazioni l'utente ha chiesto immediatamente di parlare con un operatore del CUP, senza dare al bot nessuna possibilità di rispondere. Non è un limite del bot — è una scelta del paziente.
+                In queste conversazioni il cliente ha chiesto immediatamente di parlare con un operatore, senza dare al bot nessuna possibilità di rispondere. Non è un limite del bot — è una scelta del cliente.
               </p>
 
               <div style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: "10px", marginBottom: "1.25rem" }}>
-                <Metric value={fmt(15100)} label="Totale richieste al 1° turno" sub={`${pct(15100, T)}% di tutte le conversazioni`} />
-                <Metric value={fmt(Math.round(15100/30))} label="Al giorno" sub="Media su 30 giorni" />
+                <Metric value={fmt(4496)} label="Totale richieste al 1° turno" sub={`${pct(4496, T)}% di tutte le conversazioni`} />
+                <Metric value={fmt(Math.round(4496/25))} label="Al giorno" sub="Media su 25 giorni" />
                 <Metric value="0 turni" label="Interazione col bot" sub="Nessuna opportunità di risposta" />
               </div>
 
               <div style={{ border: `1px solid ${paleNavy}`, borderRadius: "10px", padding: "1.25rem", marginBottom: "1.25rem", background: white }}>
                 <div style={{ fontSize: "14px", fontWeight: 600, color: navy, marginBottom: "4px" }}>Operatore al primo turno: perché lo chiedono</div>
-                <div style={{ fontSize: "12px", color: textLight, marginBottom: "14px" }}>{fmt(15100)} conversazioni — l'utente non ha interagito col bot</div>
+                <div style={{ fontSize: "12px", color: textLight, marginBottom: "14px" }}>{fmt(4496)} conversazioni — il cliente non ha interagito col bot</div>
                 <ResponsiveContainer width="100%" height={260}>
                   <BarChart data={catImmIntents} layout="vertical" margin={{ left: 10, right: 16 }}>
                     <CartesianGrid strokeDasharray="3 3" stroke={paleNavy} horizontal={false} />
@@ -737,29 +736,29 @@ export default function App() {
               </div>
 
               <ExBlock title="Esempi: richiesta immediata di operatore" items={[
-                { tag: "Senza motivo", text: "\"Devo parlare con un operatore.\" — primo e unico messaggio. Il bot risponde: \"Posso aiutarla con prenotazioni, disdette e informazioni. Vuole provare?\" Ma l'utente non risponde." },
-                { tag: "Reparto", text: "\"Vorrei parlare con qualcuno della Cardiologia\" — l'utente vuole essere collegato a un reparto specifico. Il bot trasferisce subito." },
-                { tag: "Medico specifico", text: "\"Ho bisogno di parlare con la Dottoressa Bianchi\" — richiesta di un medico per nome. Il bot: \"Certamente, la metto in contatto con il CUP per il reparto della Dott.ssa Bianchi.\"" },
-                { tag: "Con motivo", text: "\"Vorrei parlare con un operatore per una questione urgente\" — il bot aveva chiesto come aiutare, ma il paziente vuole direttamente il contatto umano." },
-                { tag: "Prenotazione", text: "\"Eh vorrei prenotare parlando con una persona\" — l'utente sa cosa vuole ma preferisce l'interazione umana." },
+                { tag: "Senza motivo", text: "\"Devo parlare con un operatore.\" — primo e unico messaggio. Il bot risponde: \"Posso aiutarla con ordini consumabili, assistenza tecnica e informazioni sui contratti. Vuole provare?\" Ma il cliente non risponde." },
+                { tag: "Tecnico dedicato", text: "\"Voglio parlare con il mio tecnico di riferimento\" — il cliente vuole essere collegato a una persona specifica. Il bot trasferisce subito." },
+                { tag: "Commerciale", text: "\"Ho bisogno del signor Rossi dell'area commerciale\" — richiesta di un referente per nome. Il bot: \"Certamente, la metto in contatto con l'area commerciale.\"" },
+                { tag: "Urgente", text: "\"Ho un guasto urgente, la linea di produzione è ferma\" — il bot aveva chiesto come aiutare, ma il cliente richiede immediatamente un tecnico per emergenza." },
+                { tag: "Ordine", text: "\"Devo fare un ordine importante e voglio parlare con una persona\" — il cliente sa cosa vuole ma preferisce l'interazione umana per un ordine strategico." },
               ]} />
 
               <div style={{ background: paleNavy, borderRadius: "10px", padding: "1rem 1.25rem", fontSize: "13px", color: navy, lineHeight: 1.6, borderLeft: `4px solid ${textLight}` }}>
-                <strong>Queste {fmt(15100)} chiamate rappresentano il 30,2% del totale.</strong> Il paziente decide di parlare con un operatore prima ancora di sapere cosa può fare il bot. Migliorare il messaggio di benvenuto e comunicare le capacità del voicebot (prenotazioni, disdette, info esami) è il modo più diretto per ridurre questa percentuale.
+                <strong>Queste {fmt(4496)} chiamate rappresentano il 24,0% del totale.</strong> Il cliente decide di parlare con un operatore prima ancora di sapere cosa può fare il bot. Migliorare il messaggio di benvenuto e comunicare le capacità del voicebot (ordini consumabili, assistenza tecnica, stato contratti) è il modo più diretto per ridurre questa percentuale.
               </div>
             </div>
           )}
 
           {/* Insight box */}
           <div style={{ background: paleNavy, borderRadius: "10px", padding: "1rem 1.25rem", fontSize: "13px", color: navy, lineHeight: 1.6, borderLeft: `4px solid ${navy}` }}>
-            <strong>Lettura chiave:</strong> nelle prime due categorie il bot ha effettivamente lavorato — ha risposto o tentato di rispondere. Questo avviene nel <strong>66,4% delle chiamate</strong> ({fmt(20700 + 12500)} su {fmt(T)}). Nella terza, {fmt(15100)} sono pazienti che chiedono l'operatore come prima cosa: non è un limite del bot, è una scelta dell'utente.
+            <strong>Lettura chiave:</strong> nelle prime due categorie il bot ha effettivamente lavorato — ha risposto o tentato di rispondere. Questo avviene nel <strong>74,7% delle chiamate</strong> ({fmt(7874 + 6124)} su {fmt(T)}). Nella terza, {fmt(4496)} sono clienti che chiedono l'operatore come prima cosa: non è un limite del bot, è una scelta del cliente.
           </div>
 
           {/* Abandonment note */}
           <div style={{ display: "flex", gap: "12px", alignItems: "flex-start", marginTop: "12px", padding: "12px 16px", background: white, border: `1px solid ${paleNavy}`, borderRadius: "10px" }}>
-            <div style={{ fontSize: "12px", fontFamily: "'JetBrains Mono', monospace", color: textLight, minWidth: "fit-content", marginTop: "1px" }}>3,4%</div>
+            <div style={{ fontSize: "12px", fontFamily: "'JetBrains Mono', monospace", color: textLight, minWidth: "fit-content", marginTop: "1px" }}>1,3%</div>
             <div style={{ fontSize: "13px", color: textMid, lineHeight: 1.6 }}>
-              <strong style={{ color: textDark }}>Abbandoni ({fmt(1700)} conversazioni):</strong> chiamate in cui l'utente non ha interagito — conversazioni vuote, saluti senza richiesta, interruzioni precoci o silenzi. Un tasso fisiologico e contenuto, indice di una buona esperienza iniziale del voicebot.
+              <strong style={{ color: textDark }}>Abbandoni ({fmt(248)} conversazioni):</strong> chiamate in cui il cliente non ha interagito — conversazioni vuote, saluti senza richiesta, interruzioni precoci. Un tasso fisiologico e contenuto, pari all'1,3% del totale.
             </div>
           </div>
         </div>
@@ -768,7 +767,7 @@ export default function App() {
         {/* ═══ 2. ARGOMENTI ═══ */}
         <div style={{ marginBottom: "3rem" }}>
           <h2 style={{ fontSize: "18px", fontWeight: 600, margin: "0 0 8px", color: navy }}>2. Su quali argomenti il bot è più efficace</h2>
-          <p style={{ fontSize: "14px", color: textMid, lineHeight: 1.7, margin: "0 0 1.25rem" }}>Per ogni tipo di richiesta sanitaria, quante vengono gestite interamente dal bot, quante parzialmente (il bot risponde ma l'utente chiede l'operatore) e quante non vengono gestite.</p>
+          <p style={{ fontSize: "14px", color: textMid, lineHeight: 1.7, margin: "0 0 1.25rem" }}>Per ogni tipo di richiesta aziendale, quante vengono gestite interamente dal bot, quante parzialmente (il bot risponde ma il cliente chiede l'operatore) e quante non vengono gestite.</p>
 
           <div style={{ border: `1px solid ${paleNavy}`, borderRadius: "12px", overflow: "hidden", marginBottom: "1.5rem" }}>
             <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "13px" }}>
@@ -829,23 +828,23 @@ export default function App() {
           </div>
 
           <div style={{ background: paleNavy, borderRadius: "10px", padding: "1rem 1.25rem", fontSize: "13px", color: navy, lineHeight: 1.6, borderLeft: `4px solid ${orange}` }}>
-            <strong>Il bot gestisce interamente il 61% delle richieste di info preparazione esami, il 60% dei ritiri referti e il 50% delle richieste di pagamento ticket.</strong> Per le prenotazioni esami il bot risponde nel 78% dei casi (42% interamente + 36% parzialmente), ma il paziente spesso preferisce conferma umana per questioni specifiche.
+            <strong>Il bot gestisce interamente il 61% delle richieste di info prodotto/configurazione, il 60% degli ordini consumabili e il 50% delle richieste di info fatturazione.</strong> Per le richieste di assistenza tecnica il bot risponde nel 78% dei casi (42% interamente + 36% parzialmente), ma il cliente spesso preferisce conferma umana per situazioni complesse.
           </div>
         </div>
 
 
         {/* ═══ 3. INCOMPRENSIONI ═══ */}
         <div style={{ marginBottom: "3rem" }}>
-          <h2 style={{ fontSize: "18px", fontWeight: 600, margin: "0 0 8px", color: navy }}>3. Cosa significa "incomprensione" in una conversazione al CUP</h2>
+          <h2 style={{ fontSize: "18px", fontWeight: 600, margin: "0 0 8px", color: navy }}>3. Cosa significa "incomprensione" in una conversazione con il voicebot</h2>
           <p style={{ fontSize: "14px", color: textMid, lineHeight: 1.7, margin: "0 0 1.25rem" }}>
-            Un'incomprensione si verifica quando il bot non riesce a capire cosa ha detto l'utente — per esempio un nome di esame pronunciato in modo non standard, un codice fiscale fornito a voce, o una frase in dialetto. Non tutte le incomprensioni portano a un trasferimento: in molti casi il bot si riprende e conclude comunque la conversazione.
+            Un'incomprensione si verifica quando il bot non riesce a capire cosa ha detto il cliente — per esempio un codice modello pronunciato in modo non standard, un nome tecnico abbreviato o una descrizione del problema poco precisa. Non tutte le incomprensioni portano a un trasferimento: in molti casi il bot si riprende e conclude comunque la conversazione.
           </p>
 
           <div style={{ display: "grid", gridTemplateColumns: "repeat(4, minmax(0, 1fr))", gap: "12px", marginBottom: "1.5rem" }}>
-            <Metric value={fmt(9100)} label="Conversazioni con incomprensioni" sub={`${pct(9100, T)}% del totale`} />
-            <Metric value={fmt(5300)} label="Gestite comunque dal bot" sub="Il bot si è ripreso" />
-            <Metric value={fmt(3800)} label="Trasferite per incomprensione" sub="Il bot non è riuscito" />
-            <Metric value={fmt(800)} label="Con 3+ incomprensioni" sub="Trasferimento forzato" />
+            <Metric value={fmt(2412)} label="Conversazioni con incomprensioni" sub={`${pct(2412, T)}% del totale`} />
+            <Metric value={fmt(1318)} label="Gestite comunque dal bot" sub="Il bot si è ripreso" />
+            <Metric value={fmt(2412-1318)} label="Trasferite per incomprensione" sub="Il bot non è riuscito" />
+            <Metric value={fmt(287)} label="Con 3+ incomprensioni" sub="Trasferimento forzato" />
           </div>
 
           <div style={{ border: `1px solid ${paleNavy}`, borderRadius: "12px", overflow: "hidden", marginBottom: "1.5rem" }}>
@@ -861,9 +860,10 @@ export default function App() {
               </thead>
               <tbody>
                 {[
-                  { label: "1 incomprensione", total: 6400, bot: 4200, transfer: 2200, recovery: 66 },
-                  { label: "2 incomprensioni", total: 1900, bot: 900, transfer: 1000, recovery: 47 },
-                  { label: "3+ incomprensioni", total: 800, bot: 200, transfer: 600, recovery: 25 },
+                  { label: "1 incomprensione", total: 1489, bot: 978, transfer: 511, recovery: 66 },
+                  { label: "2 incomprensioni", total: 578, bot: 253, transfer: 325, recovery: 44 },
+                  { label: "3 incomprensioni", total: 333, bot: 82, transfer: 251, recovery: 25 },
+                  { label: "4+ incomprensioni", total: 12, bot: 5, transfer: 7, recovery: 42 },
                 ].map((row, i) => (
                   <tr key={i} style={{ background: i % 2 === 0 ? white : paleNavy }}>
                     <td style={{ padding: "10px 16px", fontWeight: 600, color: navy }}>{row.label}</td>
@@ -896,9 +896,9 @@ export default function App() {
             </div>
             <ResponsiveContainer width="100%" height={140}>
               <BarChart data={[
-                { name: "1 incomprensione", bot: 4200, transfer: 2200 },
-                { name: "2 incomprensioni", bot: 900, transfer: 1000 },
-                { name: "3+", bot: 200, transfer: 600 },
+                { name: "1 incomprensione", bot: 978, transfer: 511 },
+                { name: "2 incomprensioni", bot: 253, transfer: 325 },
+                { name: "3+", bot: 87, transfer: 258 },
               ]} layout="vertical" margin={{ left: 10, right: 16 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke={paleNavy} horizontal={false} />
                 <XAxis type="number" tick={{ fill: textLight, fontSize: 11 }} axisLine={false} tickLine={false} />
@@ -913,26 +913,42 @@ export default function App() {
           <div style={{ border: `2px solid ${red}`, borderRadius: "12px", padding: "1.25rem", marginBottom: "1.5rem", background: `${red}08` }}>
             <div style={{ fontSize: "14px", fontWeight: 600, color: red, marginBottom: "8px" }}>Focus: 3+ incomprensioni consecutive → trasferimento forzato</div>
             <p style={{ fontSize: "13px", color: textMid, lineHeight: 1.6, margin: "0 0 1rem" }}>
-              Quando il bot non riesce a capire l'utente per 3 volte di seguito, la conversazione viene trasferita automaticamente a un operatore. Questo è avvenuto in <strong style={{ color: red }}>{fmt(800)} conversazioni</strong> — l'1,6% del totale.
+              Quando il bot non riesce a capire il cliente per 3 volte di seguito, la conversazione viene trasferita automaticamente a un operatore. Questo è avvenuto in <strong style={{ color: red }}>{fmt(287)} conversazioni</strong> — l'1,5% del totale. I principali motivi di trasferimento forzato:
             </p>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(5, 1fr)", gap: "8px" }}>
+              {[
+                { label: "Codice modello non riconosciuto", v: 82 },
+                { label: "Op. senza motivo", v: 67 },
+                { label: "Errore tecnico complesso", v: 52 },
+                { label: "Altro", v: 46 },
+                { label: "Config. software", v: 40 },
+              ].map((item, i) => (
+                <div key={i} style={{ background: white, borderRadius: "8px", padding: "10px 12px", borderTop: `3px solid ${red}` }}>
+                  <div style={{ fontSize: "18px", fontWeight: 700, fontFamily: "'JetBrains Mono', monospace", color: red }}>{item.v}</div>
+                  <div style={{ fontSize: "11px", color: textMid, marginTop: "4px", lineHeight: 1.4 }}>{item.label}</div>
+                </div>
+              ))}
+            </div>
           </div>
 
           <ExBlock title="Esempi: 1 incomprensione, il bot si riprende e gestisce" items={[
-            { tag: "Prenotazione", text: "\"Vorrei prenotare un'eco... un'ecografia dell'addome\" → il bot: \"Intende un'ecografia addominale?\" → \"Sì esatto\" → il bot procede con la prenotazione e trova la disponibilità." },
-            { tag: "Disponibilità", text: "\"Quando c'è il dottore per la... come si chiama... la MOC\" → il bot: \"Intende la MOC/densitometria ossea?\" → \"Sì quella\" → il bot propone le date disponibili." },
-            { tag: "Info esame", text: "\"Devo fare la spirografia\" → il bot: \"Intende la spirometria?\" → \"Sì, la spirometria\" → il bot fornisce le informazioni sulla preparazione." },
+            { tag: "Modello dispositivo", text: "\"Ho bisogno di aiuto con lo e-estudio duemilacinquecento\" → il bot: \"Intende l'e-STUDIO 2515AC?\" → \"Sì esatto\" → il bot procede con l'assistenza e risolve il problema." },
+            { tag: "Tipo contratto", text: "\"Voglio rinnovare il contratto... quello con la copertura totale\" → il bot: \"Intende il piano Full Service?\" → \"Sì quello\" → il bot propone le condizioni di rinnovo." },
+            { tag: "Consumabile", text: "\"Devo ordinare il... come si chiama... la cartuccia del tamburo\" → il bot: \"Intende il drum kit?\" → \"Sì, quello\" → il bot verifica la compatibilità con il modello e processa l'ordine." },
           ]} />
           <ExBlock title="Esempi: 2 incomprensioni, esito misto" items={[
-            { tag: "Prenotazione", text: "\"Vorrei prenotare una visita con il dottor... Mhmm... Non mi ricordo il nome\" → il bot: \"In quale specializzazione?\" → \"Quello delle ossa\" → il bot: \"Ortopedia?\" → \"No quello dei nervi\" → il bot: \"Neurologia?\" → \"Sì esatto!\"" },
-            { tag: "Codice fiscale", text: "\"Il mio codice fiscale è RSSMRA...\" → il bot non riconosce il codice dettato a voce → l'utente ripete → ancora errore → trasferimento a operatore." },
+            { tag: "Codice prodotto", text: "\"Il mio modello è...\" → il bot non riconosce il codice → l'utente ripete in modo diverso → il bot suggerisce: \"Può trovare il codice modello sull'etichetta del dispositivo\" → l'utente verifica e lo fornisce correttamente." },
+            { tag: "Tipo errore", text: "\"Ho quell'errore... quello con le strisce\" → il bot: \"Intende strisce di toner sulla pagina o sul vetro dello scanner?\" → \"Strisce sul foglio\" → il bot: \"Intende bande verticali o orizzontali?\" → \"Verticali\" → il bot fornisce la soluzione." },
           ]} />
           <ExBlock title="Esempi: 3+ incomprensioni → trasferimento forzato" items={[
-            { tag: "Prenotazione", text: "\"Vorrei fare l'esame... quell'esame con il tubo\" → il bot: \"Potrebbe specificare?\" → \"Quello dove ti mettono il tubo nella gola\" → il bot non capisce → l'utente si frustra → dopo 3 tentativi trasferimento automatico (l'utente cercava una gastroscopia)." },
-            { tag: "Stato", text: "\"Ho prenotato la visita a nome di mio marito ma non mi ricordo quando\" → il bot chiede il codice fiscale → l'utente non lo ha → chiede data e reparto → non ricorda → dopo 3+ tentativi: trasferimento." },
+            { tag: "Modello tecnico", text: "\"Ho bisogno del driver per il mio dispositivo... quello grosso dell'ufficio\" → il bot: \"Può dirmi il modello?\" → \"Non so, è un Toshiba grande\" → il bot chiede la serie → \"Non lo so\" → dopo 3 tentativi trasferimento a tecnico (il cliente non sapeva il modello esatto)." },
+            { tag: "Contratto", text: "\"Ho un contratto con voi per... non so come si chiama esattamente\" → il bot chiede il numero di contratto → il cliente non lo ha → chiede la partita IVA → sbagliata → dopo 3+ tentativi: trasferimento a operatore." },
+            { tag: "Guasto", text: "\"La mia macchina fa un rumore... come dire... cigola quando stampa\" → il bot: \"Intende un rumore nella zona del fusore?\" → \"Non so dove è il fusore\" → il bot chiede la posizione del rumore → ancora confusione → trasferimento forzato." },
+            { tag: "Consumabile", text: "\"Devo ordinare quella cosa per il mio dispositivo... quella che si cambia ogni tot copie\" → il bot suggerisce toner, drum, kit manutenzione → il cliente nega tutti → dopo 3 incomprensioni trasferimento (si trattava dello stapler kit)." },
           ]} />
 
           <div style={{ background: paleNavy, borderRadius: "10px", padding: "1rem 1.25rem", fontSize: "13px", color: navy, lineHeight: 1.6, borderLeft: `4px solid ${navy}` }}>
-            <strong>Il bot recupera nel 58% dei casi con incomprensioni.</strong> Su {fmt(9100)} conversazioni con almeno un'incomprensione, {fmt(5300)} vengono comunque gestite senza operatore. Le incomprensioni che portano a trasferimento forzato (3+) sono solo {fmt(800)}, l'1,6% del totale. I casi più critici riguardano nomi di esami pronunciati in modo atipico e codici fiscali dettati a voce.
+            <strong>Il bot recupera nel 55% dei casi con incomprensioni.</strong> Su {fmt(2412)} conversazioni con almeno un'incomprensione, {fmt(1318)} vengono comunque gestite senza operatore. Le incomprensioni che portano a trasferimento forzato (3+) sono solo {fmt(287)}, l'1,5% del totale. I casi più critici riguardano codici modello dettati a voce e denominazioni tecniche non standard dei dispositivi.
           </div>
         </div>
 
@@ -940,11 +956,11 @@ export default function App() {
         {/* ═══ 4. STRATEGIE DI WORKFLOW ═══ */}
         <div style={{ marginBottom: "3rem" }}>
           <h2 style={{ fontSize: "18px", fontWeight: 600, margin: "0 0 8px", color: navy }}>4. Strategie di workflow</h2>
-          <p style={{ fontSize: "14px", color: textMid, lineHeight: 1.7, margin: "0 0 1.25rem" }}>Il voicebot del CUP funziona e risponde ai pazienti. Il passo successivo è decidere insieme come gestire tre situazioni specifiche.</p>
+          <p style={{ fontSize: "14px", color: textMid, lineHeight: 1.7, margin: "0 0 1.25rem" }}>Il voicebot funziona e risponde ai clienti. Il passo successivo è decidere insieme come gestire tre situazioni specifiche.</p>
           {[
-            { letter: "A", q: "Quando il paziente chiede subito l'operatore", ctx: `Succede nel 30,2% delle chiamate (${fmt(15100)}). Il paziente non dà al bot la possibilità di rispondere.`, opt: "Il bot deve trasferire subito? Oppure chiedere prima il motivo della chiamata e provare a rispondere? Esempio: \"Posso aiutarla subito con prenotazioni, disdette e informazioni sugli esami. Vuole provare?\"", c: navy },
-            { letter: "B", q: "Quando il bot risponde ma il paziente vuole comunque l'operatore", ctx: `Succede in ${fmt(8800)} chiamate. Il bot ha dato le informazioni (nell'86% dei casi in modo pertinente), ma il paziente preferisce conferma umana.`, opt: "Il bot deve trasferire? Proporre di completare comunque la prenotazione e poi confermare con un SMS? Offrire una richiamata?", c: orange },
-            { letter: "C", q: "Quando il bot non ha l'informazione richiesta", ctx: `Succede in ${fmt(2100)} chiamate. Il bot capisce la domanda ma non trova la risposta nella knowledge base.`, opt: "Il bot deve trasferire direttamente? Suggerire il portale online? Proporre di lasciare un messaggio per essere ricontattati?", c: red },
+            { letter: "A", q: "Quando il cliente chiede subito l'operatore", ctx: `Succede nel 24,0% delle chiamate (${fmt(4496)}). Il cliente non dà al bot la possibilità di rispondere.`, opt: "Il bot deve trasferire subito? Oppure chiedere prima il motivo della chiamata e provare a rispondere? Esempio: \"Posso aiutarla subito con ordini consumabili, assistenza tecnica, stato contratti e informazioni sui prodotti. Vuole provare?\"", c: navy },
+            { letter: "B", q: "Quando il bot risponde ma il cliente vuole comunque l'operatore", ctx: `Succede in ${fmt(3968)} chiamate. Il bot ha dato le informazioni (nel 91% dei casi in modo pertinente), ma il cliente preferisce conferma umana o il proprio referente dedicato.`, opt: "Il bot deve trasferire? Proporre di completare comunque l'ordine e poi confermare via email? Offrire una richiamata dal commerciale di zona?", c: orange },
+            { letter: "C", q: "Quando il bot non ha l'informazione richiesta", ctx: `Succede in ${fmt(1562)} chiamate. Il bot capisce la domanda ma non trova la risposta nella knowledge base.`, opt: "Il bot deve trasferire direttamente al supporto tecnico? Suggerire il portale clienti online? Proporre di aprire un ticket di assistenza?", c: red },
           ].map((s, i) => (
             <div key={i} style={{ background: white, border: `1px solid ${paleNavy}`, borderRadius: "12px", padding: "1.25rem", marginBottom: "12px", borderLeft: `5px solid ${s.c}` }}>
               <div style={{ display: "flex", gap: "16px" }}>
@@ -964,39 +980,39 @@ export default function App() {
         <div style={{ marginBottom: "3rem" }}>
           <h2 style={{ fontSize: "18px", fontWeight: 600, margin: "0 0 8px", color: navy }}>5. Strategie di intervento sul trasferimento</h2>
           <p style={{ fontSize: "14px", color: textMid, lineHeight: 1.7, margin: "0 0 1.25rem" }}>
-            Per ridurre i trasferimenti non necessari e migliorare l'efficienza del CUP, proponiamo cinque livelli di intervento progressivi — dal più leggero al più incisivo.
+            Per ridurre i trasferimenti non necessari e migliorare l'efficienza del supporto clienti, proponiamo cinque livelli di intervento progressivi — dal più leggero al più incisivo.
           </p>
 
           <div style={{ border: `1px solid ${paleNavy}`, borderRadius: "12px", overflow: "hidden", marginBottom: "1.5rem" }}>
             {[
               { n: "1", tag: "Soft", c: "#2e86c1", t: "Dissuasione gentile del trasferimento", points: [
-                "Il bot comunica subito le sue capacità: \"Posso prenotare, disdire, spostare appuntamenti e darle informazioni sugli esami\"",
-                "Comunica al paziente i possibili tempi di attesa per l'operatore",
+                "Il bot comunica subito le sue capacità: \"Posso ordinare consumabili, verificare lo stato del contratto, fornire assistenza tecnica di base e darle informazioni sui prodotti\"",
+                "Comunica al cliente i possibili tempi di attesa per l'operatore",
                 "Suggerisce le alternative: \"Posso aiutarla subito, vuole provare?\"",
                 "Impatto atteso: riduzione del 10-15% dei trasferimenti immediati",
               ]},
               { n: "2", tag: "Media", c: orange, t: "Interazione minima obbligatoria", points: [
-                "Il paziente non può parlare col CUP se non dopo almeno 2-3 interazioni col voicebot",
+                "Il cliente non può parlare con un operatore se non dopo almeno 2-3 interazioni col voicebot",
                 "Il bot dimostra le sue capacità prima di cedere il controllo",
-                "Il paziente con motivo specifico viene comunque trasferito, ma dopo aver visto cosa può fare il bot",
+                "Il cliente con motivo specifico (es. richiesta del tecnico o commerciale di riferimento) viene comunque trasferito, ma dopo aver visto cosa può fare il bot",
                 "Impatto atteso: riduzione del 20-30% dei trasferimenti, con aumento della soddisfazione",
               ]},
               { n: "3", tag: "Hard", c: red, t: "Disabilitazione trasferimento diretto", points: [
                 "Il trasferimento diretto all'operatore viene disabilitato",
                 "Il bot gestisce tutte le richieste, trasferendo solo per limiti oggettivi (KB miss, incomprensioni)",
-                "Il paziente viene guidato verso prenotazioni online o fascicolo sanitario elettronico",
-                "Impatto atteso: drastica riduzione dei trasferimenti, richiede KB molto completa",
+                "Il cliente viene guidato verso il portale clienti online o il sistema di ticketing",
+                "Impatto atteso: drastica riduzione dei trasferimenti, richiede KB molto completa e aggiornata",
               ]},
               { n: "4", tag: "Asincrono", c: navy, t: "Gestione asincrona delle richieste", points: [
-                "a) Raccolta richiesta per richiamata: \"Lasci il suo numero e la richiamiamo per confermare la prenotazione\"",
-                "b) Notifica SMS: \"Le inviamo un SMS con la conferma dell'appuntamento\"",
-                "c) Prenotazione richiamata: il paziente prenota uno slot e viene richiamato dall'operatore",
-                "d) Reindirizzamento portale: \"Può completare la prenotazione sul fascicolo sanitario elettronico\"",
-                "Impatto atteso: elimina le attese, migliora l'esperienza, riduce il carico in tempo reale",
+                "a) Raccolta richiesta per richiamata: \"Lasci il suo contatto e la richiamiamo per completare l'ordine o l'intervento\"",
+                "b) Notifica email: \"Le inviamo una email di conferma con i dettagli del contratto o dell'ordine\"",
+                "c) Ticket assistenza: il cliente descrive il problema e il bot apre automaticamente un ticket nel sistema",
+                "d) Reindirizzamento portale: \"Può completare l'ordine o la richiesta sul portale clienti dedicato\"",
+                "Impatto atteso: elimina le attese, migliora l'esperienza, riduce il carico operativo in tempo reale",
               ]},
-              { n: "5", tag: "Strutturale", c: "#1a5276", t: "CUP centralizzato multicanale", points: [
-                "Concentrare la gestione prenotazioni in un unico CUP digitale multicanale",
-                "Il voicebot diventa il primo livello di triage per tutti i reparti",
+              { n: "5", tag: "Strutturale", c: "#1a5276", t: "Supporto clienti centralizzato multicanale", points: [
+                "Concentrare la gestione richieste in un unico hub digitale multicanale",
+                "Il voicebot diventa il primo livello di triage per tutte le tipologie di richiesta aziendale",
                 "Gli operatori gestiscono solo i casi complessi che il bot non può risolvere",
                 "Impatto atteso: standardizzazione del servizio, ottimizzazione delle risorse, dati centralizzati",
               ]},
@@ -1024,7 +1040,7 @@ export default function App() {
           </div>
 
           <div style={{ background: paleNavy, borderRadius: "10px", padding: "1rem 1.25rem", fontSize: "13px", color: navy, lineHeight: 1.6, borderLeft: `4px solid ${navy}` }}>
-            <strong>Consigliamo di partire dal livello 1 (soft) e dal livello 4 (asincrono)</strong>, che insieme offrono il miglior rapporto tra impatto e rischio. I livelli 2 e 3 possono essere attivati progressivamente in base ai risultati ottenuti. Il livello 5 è una decisione strategica a medio termine che coinvolge la direzione sanitaria.
+            <strong>Consigliamo di partire dal livello 1 (soft) e dal livello 4 (asincrono)</strong>, che insieme offrono il miglior rapporto tra impatto e rischio. I livelli 2 e 3 possono essere attivati progressivamente in base ai risultati ottenuti. Il livello 5 è una decisione strategica a medio termine che coinvolge la direzione aziendale.
           </div>
         </div>
 
@@ -1033,33 +1049,33 @@ export default function App() {
         <div style={{ marginBottom: "3rem" }}>
           <h2 style={{ fontSize: "18px", fontWeight: 600, margin: "0 0 8px", color: navy }}>6. Stima impatto operativo</h2>
           <p style={{ fontSize: "14px", color: textMid, lineHeight: 1.7, margin: "0 0 1.25rem" }}>
-            Il voicebot interviene in circa {fmt(Math.round(T/30))} chiamate al giorno. L'impatto operativo si divide tra le conversazioni gestite interamente (3 min/chiamata) e quelle dove il bot ha risposto prima del trasferimento (2 min/chiamata).
+            Il voicebot interviene in circa 560 chiamate al giorno. L'impatto operativo si divide tra le conversazioni gestite interamente (3 min/chiamata) e quelle dove il bot ha risposto prima del trasferimento (2 min/chiamata).
           </p>
 
-          <div style={{ fontSize: "12px", fontWeight: 600, color: navy, marginBottom: "6px" }}>Proiezione su ~300 chiamate/giorno (basata sul 41,4% di gestione autonoma)</div>
+          <div style={{ fontSize: "12px", fontWeight: 600, color: navy, marginBottom: "6px" }}>Proiezione su ~315 chiamate/giorno (basata sul 42,0% di gestione autonoma)</div>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(4, minmax(0, 1fr))", gap: "12px", marginBottom: "1.25rem" }}>
-            <Metric value="~690" label="Chiamate/giorno" sub="20.700 in 30 giorni" />
-            <Metric value="~2.070 min" label="Minuti risparmiati/giorno" sub="690 × 3 min" />
-            <Metric value="~34,5h" label="Ore risparmiate/giorno" sub="equivalente operatore" />
-            <Metric value="~4,3 FTE" label="Operatori equivalenti" sub="su turno 8h" />
+            <Metric value="~315" label="Chiamate/giorno" sub="7.874 in 25 giorni" />
+            <Metric value="~945 min" label="Minuti risparmiati/giorno" sub="315 × 3 min" />
+            <Metric value="~15,8h" label="Ore risparmiate/giorno" sub="equivalente operatore" />
+            <Metric value="~2,0 FTE" label="Operatori equivalenti" sub="su turno 8h" />
           </div>
 
-          <div style={{ fontSize: "12px", fontWeight: 600, color: orange, marginBottom: "6px" }}>Con le conversazioni parziali (25,0% — bot ha risposto, poi trasferimento)</div>
+          <div style={{ fontSize: "12px", fontWeight: 600, color: orange, marginBottom: "6px" }}>Con le conversazioni parziali (32,7% — bot ha risposto, poi trasferimento)</div>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(4, minmax(0, 1fr))", gap: "12px", marginBottom: "1.25rem" }}>
-            <Metric value="~417" label="Chiamate/giorno" sub="12.500 in 30 giorni" />
-            <Metric value="~834 min" label="Minuti di interazione bot" sub="417 × 2 min" />
-            <Metric value="~13,9h" label="Ore di interazione bot/giorno" sub="tempo gestito dal bot" />
-            <Metric value="~1,7 FTE" label="Operatori equivalenti" sub="su turno 8h" />
+            <Metric value="~245" label="Chiamate/giorno" sub="6.124 in 25 giorni" />
+            <Metric value="~490 min" label="Minuti di interazione bot" sub="245 × 2 min" />
+            <Metric value="~8,2h" label="Ore di interazione bot/giorno" sub="tempo gestito dal bot" />
+            <Metric value="~1,0 FTE" label="Operatori equivalenti" sub="su turno 8h" />
           </div>
 
           <div style={{ border: `1px solid ${paleNavy}`, borderRadius: "12px", padding: "1.25rem", marginBottom: "1.5rem", background: paleNavy }}>
             <div style={{ fontSize: "14px", fontWeight: 600, color: navy, marginBottom: "12px" }}>Impatto operativo totale</div>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(4, minmax(0, 1fr))", gap: "12px" }}>
               {[
-                { v: "~1.107", l: "Chiamate gestite dal bot/giorno", sub: "690 + 417" },
-                { v: "~2.904 min", l: "Minuti totali/giorno", sub: "2.070 + 834" },
-                { v: "~48,4h", l: "Ore totali/giorno", sub: "34,5h + 13,9h" },
-                { v: "~6,0 FTE", l: "Operatori equivalenti totali", sub: "4,3 + 1,7" },
+                { v: "~560", l: "Chiamate gestite dal bot/giorno", sub: "315 + 245" },
+                { v: "~1.435 min", l: "Minuti totali/giorno", sub: "945 + 490" },
+                { v: "~24h", l: "Ore totali/giorno", sub: "15,8h + 8,2h" },
+                { v: "~3,0 FTE", l: "Operatori equivalenti totali", sub: "2,0 + 1,0" },
               ].map((m, i) => (
                 <div key={i} style={{ background: white, borderRadius: "8px", padding: "12px" }}>
                   <div style={{ fontSize: "20px", fontWeight: 600, fontFamily: "'JetBrains Mono', monospace", color: navy }}>{m.v}</div>
@@ -1074,9 +1090,9 @@ export default function App() {
             <div style={{ fontSize: "14px", fontWeight: 600, color: navy, marginBottom: "12px" }}>Proiezione con le strategie di intervento</div>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: "12px" }}>
               {[
-                { scenario: "Situazione attuale", calls: "~1.107", hours: "~48,4h", fte: "~6,0", c: textLight },
-                { scenario: "Con livelli 1+4 (soft + asincrono)", calls: "~1.400", hours: "~62h", fte: "~7,7", c: orange },
-                { scenario: "Con livelli 1-4 combinati", calls: "~1.620", hours: "~72h", fte: "~9,0", c: navy },
+                { scenario: "Situazione attuale", calls: "~560", hours: "~24h", fte: "~3,0", c: textLight },
+                { scenario: "Con livelli 1+4 (soft + asincrono)", calls: "~640", hours: "~28h", fte: "~3,5", c: orange },
+                { scenario: "Con livelli 1-4 combinati", calls: "~700", hours: "~31h", fte: "~3,9", c: navy },
               ].map((s, i) => (
                 <div key={i} style={{ background: white, border: `1px solid ${paleNavy}`, borderRadius: "10px", padding: "1rem", borderTop: `4px solid ${s.c}` }}>
                   <div style={{ fontSize: "12px", fontWeight: 600, color: s.c, marginBottom: "10px" }}>{s.scenario}</div>
@@ -1098,7 +1114,40 @@ export default function App() {
           </div>
 
           <div style={{ background: paleOrange, borderRadius: "10px", padding: "1rem 1.25rem", fontSize: "13px", color: "#7a5500", lineHeight: 1.6, borderLeft: `4px solid ${orange}` }}>
-            <strong>Già oggi il voicebot equivale a ~6 operatori a tempo pieno.</strong> Con le strategie soft e asincrone (livelli 1+4) il risparmio può salire a 7,7 FTE. Combinando tutti i livelli di intervento si arriva a 9 FTE equivalenti, liberando risorse significative per le attività a maggior valore aggiunto del CUP.
+            <strong>Già oggi il voicebot equivale a ~3,0 operatori a tempo pieno.</strong> Con le strategie soft e asincrone (livelli 1+4) il risparmio può salire a 3,5 FTE. Combinando tutti i livelli di intervento si arriva a 3,9 FTE equivalenti, liberando risorse significative per le attività a maggior valore aggiunto del supporto clienti aziendale.
+          </div>
+        </div>
+
+
+        {/* ═══ 7. PIANO OPERATIVO ═══ */}
+        <div style={{ marginBottom: "3rem" }}>
+          <h2 style={{ fontSize: "18px", fontWeight: 600, margin: "0 0 8px", color: navy }}>7. Piano operativo</h2>
+          <p style={{ fontSize: "14px", color: textMid, lineHeight: 1.7, margin: "0 0 1.25rem" }}>
+            Cinque azioni concrete per migliorare le performance del voicebot nel breve periodo, in ordine di priorità e impatto stimato.
+          </p>
+
+          <div style={{ border: `1px solid ${paleNavy}`, borderRadius: "12px", overflow: "hidden", marginBottom: "1.5rem" }}>
+            {[
+              { n: "1", t: "Aggiornamento knowledge base prodotti e servizi", desc: "Integrare nella KB le schede tecniche aggiornate di tutti i modelli MFP, stampanti, POS e software, incluse le FAQ di assistenza più frequenti. Ridurre del 30% i trasferimenti per KB miss (oggi 1.562).", c: navy },
+              { n: "2", t: "Ottimizzazione riconoscimento codici modello", desc: "Aggiungere varianti di pronuncia, alias e codici alternativi per tutti i dispositivi (es. \"e-STUDIO\", \"estudio\", \"studio 2515\", sigle abbreviate). Target: ridurre del 40% le incomprensioni legate ai nomi tecnici.", c: "#2e86c1" },
+              { n: "3", t: "Gestione autonoma ordini consumabili", desc: "Abilitare il bot a processare ordini di toner, drum e kit di manutenzione con verifica automatica della compatibilità modello e del contratto attivo. Target: gestire autonomamente il 95% degli ordini consumabili.", c: orange },
+              { n: "4", t: "Workflow di escalation intelligente", desc: "Definire regole di routing precise: richieste tecniche → tecnico di zona, gestione contratti → commerciale, questioni amministrative → back office. Target: azzerare i trasferimenti errati e ridurre i tempi di attesa.", c: red },
+              { n: "5", t: "Integrazione CRM e sistema di ticketing", desc: "Connettere il voicebot al CRM aziendale per accedere in tempo reale a dati contrattuali, storico interventi e stato ordini. Target: eliminare il 60% delle richieste di stato ordine/contratto che arrivano all'operatore.", c: "#1a5276" },
+            ].map((item, i) => (
+              <div key={i} style={{ padding: "1.25rem", borderTop: i > 0 ? `1px solid ${paleNavy}` : "none", background: i % 2 === 0 ? white : paleNavy }}>
+                <div style={{ display: "flex", gap: "16px", alignItems: "flex-start" }}>
+                  <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: "20px", fontWeight: 700, color: item.c, minWidth: "36px" }}>{item.n}</div>
+                  <div style={{ flex: 1 }}>
+                    <div style={{ fontSize: "14px", fontWeight: 600, color: navy, marginBottom: "6px" }}>{item.t}</div>
+                    <div style={{ fontSize: "13px", color: textMid, lineHeight: 1.6 }}>{item.desc}</div>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div style={{ background: paleNavy, borderRadius: "10px", padding: "1rem 1.25rem", fontSize: "13px", color: navy, lineHeight: 1.6, borderLeft: `4px solid ${navy}` }}>
+            <strong>Le azioni 1 e 2 hanno il maggior impatto immediato</strong> e possono essere implementate entro 2-4 settimane. Le azioni 3 e 4 richiedono un'integrazione tecnica più strutturata ma portano benefici duraturi sull'autonomia del bot. L'azione 5 è il passo abilitante per trasformare il voicebot in un vero assistente aziendale connesso ai dati in tempo reale.
           </div>
         </div>
 
@@ -1109,7 +1158,7 @@ export default function App() {
 
       {/* Footer */}
       <div style={{ textAlign: "center", padding: "2rem 1.5rem 3rem", fontSize: "12px", color: textLight }}>
-        Report generato automaticamente · {fmt(T)} conversazioni analizzate · 12 feb – 13 mar 2026
+        Report generato automaticamente · {fmt(T)} conversazioni analizzate · 17 feb – 13 mar 2026 · Ellysse · Divisione AI conversazionale di Maps Group
       </div>
     </div>
   );
