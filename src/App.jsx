@@ -131,6 +131,525 @@ const catKBproducts = [
   { name: "Plotter CAD", v: 100 }, { name: "Stampante laser", v: 100 },
 ];
 
+// ═══ DATI CATEGORIZZAZIONE GEDOC ═══
+const midBlue = "#4a7ab0";
+
+const catGEDOCL1 = [
+  { id: "GDF", label: "Gestione Documentale", color: navy, count: 9200, pct: 49.1, desc: "Documenti, fascicoli, visibilità e assegnazione" },
+  { id: "PFC", label: "Protocollazione e Conformità", color: orange, count: 6100, pct: 32.5, desc: "Protocollazione, firma digitale, normativa" },
+  { id: "RUS", label: "Ruoli, Utenti e Supporto", color: midBlue, count: 3442, pct: 18.4, desc: "Ruoli, servizi integrati, assistenza tecnica" },
+];
+
+const catGEDOCL2 = {
+  GDF: [
+    { id: "GDF-DOC", label: "Gestione Documenti", count: 3800 },
+    { id: "GDF-FAS", label: "Fascicoli", count: 3300 },
+    { id: "GDF-VIS", label: "Visibilità e Assegnazione", count: 2100 },
+  ],
+  PFC: [
+    { id: "PFC-PRO", label: "Protocollazione", count: 2800 },
+    { id: "PFC-FIR", label: "Firma Digitale", count: 1900 },
+    { id: "PFC-NOR", label: "Conformità Normativa", count: 1400 },
+  ],
+  RUS: [
+    { id: "RUS-RUO", label: "Ruoli e Permessi", count: 1500 },
+    { id: "RUS-SRV", label: "Servizi Integrati", count: 1100 },
+    { id: "RUS-ASS", label: "Assistenza Tecnica", count: 842 },
+  ],
+};
+
+const catGEDOCL3 = {
+  "GDF-DOC": [
+    { id: "GDF-DOC-CRE", label: "Creazione documento", count: 1400 },
+    { id: "GDF-DOC-RIC", label: "Ricerca documento", count: 1200 },
+    { id: "GDF-DOC-MOD", label: "Modifica e metadati", count: 1200 },
+  ],
+  "GDF-FAS": [
+    { id: "GDF-FAS-GES", label: "Gestione fascicolo", count: 1300 },
+    { id: "GDF-FAS-CRE", label: "Creazione fascicolo", count: 1100 },
+    { id: "GDF-FAS-RIC", label: "Ricerca fascicolo", count: 900 },
+  ],
+  "GDF-VIS": [
+    { id: "GDF-VIS-DOC", label: "Visibilità documenti", count: 800 },
+    { id: "GDF-VIS-FAS", label: "Visibilità fascicoli", count: 700 },
+    { id: "GDF-VIS-ASS", label: "Assegnazione e code", count: 600 },
+  ],
+  "PFC-PRO": [
+    { id: "PFC-PRO-ENT", label: "Protocollo in entrata", count: 950 },
+    { id: "PFC-PRO-USC", label: "Protocollo in uscita", count: 900 },
+    { id: "PFC-PRO-INT", label: "Protocollo interno", count: 600 },
+    { id: "PFC-PRO-ANN", label: "Annullamento protocollo", count: 350 },
+  ],
+  "PFC-FIR": [
+    { id: "PFC-FIR-PDF", label: "Firma PAdES (PDF)", count: 700 },
+    { id: "PFC-FIR-P7M", label: "Firma CAdES (p7m)", count: 650 },
+    { id: "PFC-FIR-LIB", label: "Libro Firme", count: 550 },
+  ],
+  "PFC-NOR": [
+    { id: "PFC-NOR-DOC", label: "Documenti informatici", count: 500 },
+    { id: "PFC-NOR-CON", label: "Conservazione digitale", count: 500 },
+    { id: "PFC-NOR-COM", label: "Comunicazioni PA", count: 400 },
+  ],
+  "RUS-RUO": [
+    { id: "RUS-RUO-SPE", label: "Ruoli specifici", count: 600 },
+    { id: "RUS-RUO-GES", label: "Gestione ruoli", count: 500 },
+    { id: "RUS-RUO-AMM", label: "Amministrazione", count: 400 },
+  ],
+  "RUS-SRV": [
+    { id: "RUS-SRV-TIP", label: "Tipologie servizi", count: 600 },
+    { id: "RUS-SRV-RIC", label: "Ricerca integrata", count: 500 },
+  ],
+  "RUS-ASS": [
+    { id: "RUS-ASS-RIS", label: "Risorse e link", count: 320 },
+    { id: "RUS-ASS-TEC", label: "Problemi tecnici", count: 280 },
+    { id: "RUS-ASS-INF", label: "InfoCamere", count: 242 },
+  ],
+};
+
+const catGEDOCL4 = {
+  "GDF-DOC-CRE": [
+    { label: "Documento in entrata", count: 520 },
+    { label: "Documento in uscita", count: 480 },
+    { label: "Documento interno", count: 280 },
+    { label: "Da PEC / email", count: 120 },
+  ],
+  "GDF-DOC-RIC": [
+    { label: "Ricerca semplice", count: 400 },
+    { label: "Ricerca avanzata", count: 500 },
+    { label: "Per protocollo / data", count: 300 },
+  ],
+  "GDF-DOC-MOD": [
+    { label: "Modifica metadati", count: 450 },
+    { label: "Modifica destinatario", count: 380 },
+    { label: "Allegati e peso massimo", count: 370 },
+  ],
+  "GDF-FAS-CRE": [
+    { label: "Fascicolo procedimentale", count: 400 },
+    { label: "Fascicolo facile da ricercare", count: 380 },
+    { label: "Sottofascicolo", count: 200 },
+    { label: "Da gestione fascicoli", count: 120 },
+  ],
+  "GDF-FAS-GES": [
+    { label: "Inserimento documenti", count: 450 },
+    { label: "Spostamento documenti", count: 380 },
+    { label: "Chiusura fascicolo", count: 320 },
+    { label: "Chiusura massiva fascicoli", count: 150 },
+  ],
+  "GDF-FAS-RIC": [
+    { label: "Ricerca per ID", count: 320 },
+    { label: "Ricerca avanzata fascicolo", count: 380 },
+    { label: "Per titolario / archivio", count: 200 },
+  ],
+  "GDF-VIS-DOC": [
+    { label: "Visibilità riservata", count: 320 },
+    { label: "Visibilità pubblica", count: 250 },
+    { label: "Estensione visibilità utenti", count: 230 },
+  ],
+  "GDF-VIS-FAS": [
+    { label: "Livelli visibilità fascicolo", count: 280 },
+    { label: "Visibilità gerarchica", count: 240 },
+    { label: "Estensione a uffici / utenti", count: 180 },
+  ],
+  "GDF-VIS-ASS": [
+    { label: "Assegnazione documento", count: 240 },
+    { label: "Riassegnazione (utente assente)", count: 200 },
+    { label: "Code di lavoro", count: 160 },
+  ],
+  "PFC-PRO-ENT": [
+    { label: "Acquisizione e compilazione scheda", count: 380 },
+    { label: "Assegnazione e code", count: 300 },
+    { label: "Allegati entrata", count: 270 },
+  ],
+  "PFC-PRO-USC": [
+    { label: "Creazione e firma documento", count: 350 },
+    { label: "Spedizione / invio", count: 330 },
+    { label: "Allegati uscita", count: 220 },
+  ],
+  "PFC-PRO-INT": [
+    { label: "Documento interno", count: 260 },
+    { label: "Contributo interno", count: 200 },
+    { label: "Protocollazione interna", count: 140 },
+  ],
+  "PFC-PRO-ANN": [
+    { label: "Annullamento con note", count: 160 },
+    { label: "Verifica stato protocollo", count: 120 },
+    { label: "Coda spedizione / registro", count: 70 },
+  ],
+  "PFC-FIR-PDF": [
+    { label: "Firma singola", count: 300 },
+    { label: "Firma massiva per tipologia", count: 250 },
+    { label: "Errore Acrobat Reader", count: 150 },
+  ],
+  "PFC-FIR-P7M": [
+    { label: "Installazione ASOL", count: 280 },
+    { label: "Firma remota", count: 220 },
+    { label: "Differenza PAdES vs CAdES", count: 150 },
+  ],
+  "PFC-FIR-LIB": [
+    { label: "Libro firme web", count: 200 },
+    { label: "Libro firme app", count: 180 },
+    { label: "Rifiuto firma / invio alla firma", count: 170 },
+  ],
+  "PFC-NOR-DOC": [
+    { label: "Formazione documenti informatici", count: 180 },
+    { label: "Duplicati informatici", count: 170 },
+    { label: "Copie informatiche / analogiche", count: 150 },
+  ],
+  "PFC-NOR-CON": [
+    { label: "Conservazione digitale", count: 200 },
+    { label: "Trasferimento sistema conservazione", count: 180 },
+    { label: "Formati accettati / manuale gestione", count: 120 },
+  ],
+  "PFC-NOR-COM": [
+    { label: "Comunicazione tra PA", count: 160 },
+    { label: "Trasmissione documenti PA", count: 140 },
+    { label: "Segnatura di protocollo", count: 100 },
+  ],
+  "RUS-RUO-SPE": [
+    { label: "Firmatario procedimento", count: 120 },
+    { label: "Responsabile ufficio / protocollo", count: 150 },
+    { label: "Protocollatore / Protocollatore entrata", count: 180 },
+    { label: "Operatore generico", count: 90 },
+    { label: "Approvatore / Firmatario conformità", count: 60 },
+  ],
+  "RUS-RUO-GES": [
+    { label: "Assegnazione ruolo in ISEC", count: 220 },
+    { label: "Cambio ruolo utente", count: 160 },
+    { label: "Modifica ruoli negli uffici", count: 120 },
+  ],
+  "RUS-RUO-AMM": [
+    { label: "Configurazione email / PEC", count: 170 },
+    { label: "Amministratore Privacy", count: 140 },
+    { label: "Ricerca come amministratore", count: 90 },
+  ],
+  "RUS-SRV-TIP": [
+    { label: "Fatture elettroniche", count: 140 },
+    { label: "Accertamenti e sanzioni", count: 130 },
+    { label: "Atti di liquidazione contabilità", count: 110 },
+    { label: "Ordinativi bancari / registri protesti", count: 100 },
+    { label: "Ordini di contabilità", count: 120 },
+  ],
+  "RUS-SRV-RIC": [
+    { label: "Filtro servizio integrato", count: 200 },
+    { label: "Statistiche camerali da Gedoc", count: 180 },
+    { label: "Funzione Ricerca Tutti / ISEC", count: 120 },
+  ],
+  "RUS-ASS-RIS": [
+    { label: "Link Gedoc / manuale utente", count: 140 },
+    { label: "AS20 assistenza / email assistenza", count: 110 },
+    { label: "Progidi e browser legacy", count: 70 },
+  ],
+  "RUS-ASS-TEC": [
+    { label: "Conversione documenti / stampigliatura", count: 120 },
+    { label: "Errori firma / sistema", count: 100 },
+    { label: "Browser e problemi di accesso", count: 60 },
+  ],
+  "RUS-ASS-INF": [
+    { label: "Cos'è InfoCamere / link Gedoc", count: 100 },
+    { label: "Ruoli ISEC e corrispondenza", count: 90 },
+    { label: "Password e accesso sistema", count: 52 },
+  ],
+};
+
+const topL3catData = Object.entries(catGEDOCL3).flatMap(([l2id, items]) => {
+  const l1 = catGEDOCL1.find(x => catGEDOCL2[x.id]?.some(l => l.id === l2id));
+  return items.map(item => ({ ...item, l1Color: l1?.color || navy }));
+}).sort((a, b) => b.count - a.count).slice(0, 12);
+
+// ═══ SCHEDA OPERATORE COMPONENT ═══
+function SchedaOperatore() {
+  const [step, setStep] = useState(0);
+  const [sel, setSel] = useState({ l1: null, l2: null, l3: null, l4: null });
+
+  const reset = () => { setStep(0); setSel({ l1: null, l2: null, l3: null, l4: null }); };
+  const currentColor = sel.l1 ? (catGEDOCL1.find(x => x.id === sel.l1)?.color || navy) : navy;
+
+  const getOptions = () => {
+    if (step === 0) return catGEDOCL1.map(x => ({ id: x.id, label: x.label, desc: x.desc, color: x.color }));
+    if (step === 1) return (catGEDOCL2[sel.l1] || []).map(x => ({ id: x.id, label: x.label, color: currentColor }));
+    if (step === 2) return (catGEDOCL3[sel.l2] || []).map(x => ({ id: x.id, label: x.label, color: currentColor }));
+    if (step === 3) return (catGEDOCL4[sel.l3] || []).map((x, i) => ({ id: `l4-${i}`, label: x.label, color: currentColor }));
+    return [];
+  };
+
+  const getLabel = (type, id) => {
+    if (type === "l1") return catGEDOCL1.find(x => x.id === id)?.label || id;
+    if (type === "l2") return Object.values(catGEDOCL2).flat().find(x => x.id === id)?.label || id;
+    if (type === "l3") return Object.values(catGEDOCL3).flat().find(x => x.id === id)?.label || id;
+    return id;
+  };
+
+  const select = (opt) => {
+    if (step === 0) { setSel(s => ({ ...s, l1: opt.id })); setStep(1); }
+    else if (step === 1) { setSel(s => ({ ...s, l2: opt.id })); setStep(2); }
+    else if (step === 2) { setSel(s => ({ ...s, l3: opt.id })); setStep(3); }
+    else if (step === 3) { setSel(s => ({ ...s, l4: opt.label })); setStep(4); }
+  };
+
+  const stepLabels = ["Macro-categoria", "Sotto-categoria", "Argomento", "Dettaglio"];
+  const stepDescs = [
+    "Seleziona il macro-argomento della conversazione",
+    "Specifica la sotto-area tematica",
+    "Identifica l'argomento specifico trattato",
+    "Seleziona il dettaglio operativo finale",
+  ];
+
+  return (
+    <div style={{ border: `2px solid ${currentColor}`, borderRadius: "12px", overflow: "hidden", transition: "border-color 0.3s" }}>
+      <div style={{ background: currentColor, color: white, padding: "14px 20px", display: "flex", alignItems: "center", justifyContent: "space-between", transition: "background 0.3s" }}>
+        <div>
+          <div style={{ fontSize: "13px", fontWeight: 600 }}>Scheda di Categorizzazione — Simulazione Operatore</div>
+          <div style={{ fontSize: "11px", opacity: 0.7, marginTop: "2px" }}>Come un operatore classifica una conversazione al termine · 4 livelli · ~703 opzioni totali</div>
+        </div>
+        {step > 0 && (
+          <button onClick={reset} style={{ background: "rgba(255,255,255,0.2)", border: "none", color: white, padding: "6px 14px", borderRadius: "6px", fontSize: "12px", cursor: "pointer", fontWeight: 600 }}>↺ Ricomincia</button>
+        )}
+      </div>
+      {step < 4 && (
+        <div style={{ display: "flex", background: `${currentColor}12`, borderBottom: `1px solid ${paleNavy}` }}>
+          {stepLabels.map((label, i) => (
+            <div key={i} style={{ flex: 1, padding: "8px 4px", textAlign: "center", fontSize: "10px", fontWeight: i <= step ? 600 : 400, color: i < step ? currentColor : i === step ? currentColor : textLight, borderBottom: i === step ? `2px solid ${currentColor}` : "2px solid transparent", fontFamily: "'JetBrains Mono', monospace", transition: "all 0.2s" }}>
+              {i < step ? "✓ " : `${i + 1}. `}{label}
+            </div>
+          ))}
+        </div>
+      )}
+      <div style={{ padding: "1.25rem", background: white }}>
+        {step > 0 && (
+          <div style={{ display: "flex", gap: "6px", flexWrap: "wrap", marginBottom: "14px", padding: "8px 14px", background: paleNavy, borderRadius: "8px", fontSize: "12px", alignItems: "center" }}>
+            <span style={{ color: textLight, fontSize: "11px" }}>Percorso:</span>
+            {sel.l1 && <span style={{ color: currentColor, fontWeight: 700 }}>{getLabel("l1", sel.l1)}</span>}
+            {sel.l2 && <><span style={{ color: textLight }}>›</span><span style={{ color: currentColor }}>{getLabel("l2", sel.l2)}</span></>}
+            {sel.l3 && <><span style={{ color: textLight }}>›</span><span style={{ color: currentColor }}>{getLabel("l3", sel.l3)}</span></>}
+            {sel.l4 && <><span style={{ color: textLight }}>›</span><span style={{ color: currentColor, fontWeight: 600 }}>{sel.l4}</span></>}
+          </div>
+        )}
+        {step < 4 ? (
+          <div>
+            <div style={{ fontSize: "14px", fontWeight: 600, color: navy, marginBottom: "4px" }}>{step + 1}° Livello — {stepLabels[step]}</div>
+            <div style={{ fontSize: "12px", color: textMid, marginBottom: "14px" }}>{stepDescs[step]}</div>
+            <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
+              {getOptions().map((opt, i) => (
+                <button key={i} onClick={() => select(opt)} style={{ width: "100%", textAlign: "left", padding: "11px 16px", border: `1px solid ${paleNavy}`, borderRadius: "8px", background: white, cursor: "pointer", fontSize: "13px", color: textDark, display: "flex", alignItems: "center", gap: "10px", borderLeft: `4px solid ${opt.color || currentColor}`, transition: "background 0.15s" }}
+                  onMouseEnter={e => e.currentTarget.style.background = paleNavy}
+                  onMouseLeave={e => e.currentTarget.style.background = white}>
+                  <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: "11px", color: textLight, minWidth: "16px" }}>{i + 1}</span>
+                  <span style={{ fontWeight: 500, flex: 1 }}>{opt.label}</span>
+                  {opt.desc && <span style={{ fontSize: "11px", color: textLight, maxWidth: "200px", textAlign: "right", lineHeight: 1.3 }}>{opt.desc}</span>}
+                  <span style={{ color: textLight, fontSize: "14px" }}>›</span>
+                </button>
+              ))}
+            </div>
+          </div>
+        ) : (
+          <div style={{ textAlign: "center", padding: "0.5rem 0" }}>
+            <div style={{ fontSize: "28px", marginBottom: "8px" }}>✅</div>
+            <div style={{ fontSize: "15px", fontWeight: 600, color: navy, marginBottom: "6px" }}>Scheda completata</div>
+            <div style={{ fontSize: "13px", color: textMid, marginBottom: "16px" }}>La conversazione è stata categorizzata con 4 livelli di dettaglio.</div>
+            <div style={{ background: paleNavy, borderRadius: "10px", padding: "1rem", textAlign: "left", marginBottom: "16px" }}>
+              <div style={{ fontSize: "10px", color: textLight, marginBottom: "10px", letterSpacing: "0.8px", fontFamily: "'JetBrains Mono', monospace" }}>CATEGORIZZAZIONE COMPLETATA</div>
+              {[
+                { level: "L1 · Macro-categoria", value: getLabel("l1", sel.l1), color: currentColor },
+                { level: "L2 · Sotto-categoria", value: getLabel("l2", sel.l2), color: currentColor },
+                { level: "L3 · Argomento", value: getLabel("l3", sel.l3), color: currentColor },
+                { level: "L4 · Dettaglio", value: sel.l4, color: currentColor },
+              ].map((row, i) => (
+                <div key={i} style={{ display: "flex", gap: "12px", padding: "8px 0", borderTop: i > 0 ? `1px solid #d0dce8` : "none", alignItems: "flex-start" }}>
+                  <div style={{ fontSize: "10px", color: textLight, minWidth: "130px", paddingTop: "3px", fontFamily: "'JetBrains Mono', monospace", letterSpacing: "0.3px" }}>{row.level}</div>
+                  <div style={{ fontSize: "13px", fontWeight: 600, color: row.color, lineHeight: 1.4 }}>{row.value}</div>
+                </div>
+              ))}
+            </div>
+            <button onClick={reset} style={{ padding: "10px 28px", background: currentColor, border: "none", borderRadius: "8px", color: white, fontSize: "13px", fontWeight: 600, cursor: "pointer" }}>↺ Nuova simulazione</button>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+// ═══ CATEGORIZZAZIONE SECTION ═══
+function CategorizzazioneSection() {
+  const [selL1, setSelL1] = useState(null);
+  const [selL2, setSelL2] = useState(null);
+
+  const activeL1 = selL1 ? catGEDOCL1.find(x => x.id === selL1) : null;
+  const l2Items = selL1 ? catGEDOCL2[selL1] : Object.values(catGEDOCL2).flat();
+  const l3Items = selL2
+    ? (catGEDOCL3[selL2] || [])
+    : selL1
+      ? (catGEDOCL2[selL1] || []).flatMap(l2 => catGEDOCL3[l2.id] || [])
+      : [];
+  const l4Items = selL2 ? (catGEDOCL4[selL2] || []) : [];
+
+  return (
+    <div style={{ marginBottom: "3rem" }}>
+      <h2 style={{ fontSize: "18px", fontWeight: 600, margin: "0 0 8px", color: navy }}>8. Analisi categorizzazione conversazioni — simulazione operatore</h2>
+      <p style={{ fontSize: "14px", color: textMid, lineHeight: 1.7, margin: "0 0 1.5rem" }}>
+        Al termine di ogni conversazione, un operatore compila una <strong>scheda di categorizzazione</strong> strutturata su 4 livelli gerarchici — dalla macro-categoria al dettaglio operativo — scegliendo tra triplette e quadruplette di opzioni. L'albero complessivo conta <strong>3 macro-categorie</strong> che si articolano in <strong>~703 opzioni totali</strong>. I dati sottostanti simulano la distribuzione che emergerebbe dall'analisi delle {fmt(T)} conversazioni GEDOC.
+      </p>
+
+      {/* L1: 3 Macro-categorie */}
+      <div style={{ marginBottom: "1.5rem" }}>
+        <div style={{ fontSize: "11px", fontFamily: "'JetBrains Mono', monospace", color: textLight, letterSpacing: "0.8px", marginBottom: "10px" }}>LIVELLO 1 — MACRO-CATEGORIE · clicca una carta per esplorare il dettaglio</div>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "12px" }}>
+          {catGEDOCL1.map(cat => (
+            <button key={cat.id} onClick={() => { setSelL1(selL1 === cat.id ? null : cat.id); setSelL2(null); }} style={{ textAlign: "left", padding: "1.25rem", border: `2px solid ${selL1 === cat.id ? cat.color : paleNavy}`, borderRadius: "12px", background: selL1 === cat.id ? cat.color + "10" : white, cursor: "pointer", transition: "all 0.2s" }}>
+              <div style={{ fontSize: "24px", fontWeight: 700, fontFamily: "'JetBrains Mono', monospace", color: cat.color }}>{fmt(cat.count)}</div>
+              <div style={{ fontSize: "13px", fontWeight: 600, color: selL1 === cat.id ? cat.color : navy, margin: "6px 0 4px", lineHeight: 1.3 }}>{cat.label}</div>
+              <div style={{ fontSize: "11px", color: textLight, lineHeight: 1.4, marginBottom: "10px" }}>{cat.desc}</div>
+              <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
+                <div style={{ flex: 1, height: "6px", background: paleNavy, borderRadius: "3px" }}>
+                  <div style={{ height: "100%", width: cat.pct + "%", background: cat.color, borderRadius: "3px" }} />
+                </div>
+                <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: "12px", fontWeight: 700, color: cat.color }}>{cat.pct}%</span>
+              </div>
+            </button>
+          ))}
+        </div>
+        {selL1 && <div style={{ fontSize: "11px", color: textLight, textAlign: "center", padding: "6px 0 0" }}>Visualizzando: <strong style={{ color: activeL1?.color }}>{activeL1?.label}</strong> — clicca nuovamente per deselezionare</div>}
+      </div>
+
+      {/* L2 chart interattivo */}
+      <div style={{ border: `1px solid ${paleNavy}`, borderRadius: "12px", padding: "1.25rem", marginBottom: "1.5rem" }}>
+        <div style={{ fontSize: "14px", fontWeight: 600, color: navy, marginBottom: "4px" }}>
+          {selL1 ? `Livello 2 — ${activeL1?.label}` : "Livello 2 — Tutte le sotto-categorie"}
+        </div>
+        <div style={{ fontSize: "12px", color: textMid, marginBottom: "14px" }}>
+          {selL1 ? "Clicca una sotto-categoria per vedere Livello 3 e Livello 4" : "Seleziona una macro-categoria (sopra) per filtrare"}
+        </div>
+        <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
+          {l2Items.map(item => {
+            const parentL1 = catGEDOCL1.find(x => catGEDOCL2[x.id]?.some(l => l.id === item.id));
+            const barColor = selL1 ? (activeL1?.color || navy) : (parentL1?.color || navy);
+            const maxCount = Math.max(...l2Items.map(x => x.count));
+            const isSelected = selL2 === item.id;
+            return (
+              <button key={item.id} onClick={() => setSelL2(isSelected ? null : item.id)} style={{ display: "flex", alignItems: "center", gap: "10px", padding: "8px 12px", border: `1px solid ${isSelected ? barColor : paleNavy}`, borderRadius: "8px", background: isSelected ? barColor + "12" : white, cursor: "pointer", textAlign: "left", transition: "all 0.2s" }}>
+                <div style={{ fontSize: "12px", fontWeight: isSelected ? 700 : 600, color: isSelected ? barColor : navy, minWidth: "190px" }}>{item.label}</div>
+                <div style={{ flex: 1, height: "10px", background: paleNavy, borderRadius: "5px" }}>
+                  <div style={{ height: "100%", width: (item.count / maxCount * 100) + "%", background: isSelected ? barColor : barColor + "70", borderRadius: "5px", transition: "width 0.3s" }} />
+                </div>
+                <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: "12px", color: isSelected ? barColor : textMid, minWidth: "52px", textAlign: "right", fontWeight: isSelected ? 700 : 400 }}>{fmt(item.count)}</span>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* L3 & L4 drill-down */}
+      {(l3Items.length > 0 || l4Items.length > 0) && (
+        <div style={{ display: "grid", gridTemplateColumns: l4Items.length > 0 ? "1fr 1fr" : "1fr", gap: "12px", marginBottom: "1.5rem" }}>
+          {l3Items.length > 0 && (
+            <div style={{ border: `1px solid ${paleNavy}`, borderRadius: "12px", padding: "1.25rem" }}>
+              <div style={{ fontSize: "13px", fontWeight: 600, color: navy, marginBottom: "12px" }}>Livello 3 — Argomenti specifici</div>
+              {l3Items.map(item => {
+                const parentL1 = selL2
+                  ? catGEDOCL1.find(x => catGEDOCL2[x.id]?.some(l => catGEDOCL3[l.id]?.some(l3 => l3.id === item.id)))
+                  : activeL1;
+                const barColor = parentL1?.color || navy;
+                const maxCount = Math.max(...l3Items.map(x => x.count));
+                return (
+                  <div key={item.id} style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "8px" }}>
+                    <div style={{ fontSize: "12px", color: textDark, minWidth: "155px", lineHeight: 1.3 }}>{item.label}</div>
+                    <div style={{ flex: 1, height: "8px", background: paleNavy, borderRadius: "4px" }}>
+                      <div style={{ height: "100%", width: (item.count / maxCount * 100) + "%", background: barColor, borderRadius: "4px" }} />
+                    </div>
+                    <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: "11px", color: textMid, minWidth: "44px", textAlign: "right" }}>{fmt(item.count)}</span>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+          {l4Items.length > 0 && (
+            <div style={{ border: `1px solid ${paleNavy}`, borderRadius: "12px", padding: "1.25rem" }}>
+              <div style={{ fontSize: "13px", fontWeight: 600, color: navy, marginBottom: "12px" }}>Livello 4 — Dettagli operativi</div>
+              {l4Items.map((item, i) => {
+                const barColor = selL2 ? (catGEDOCL1.find(x => catGEDOCL2[x.id]?.some(l => l.id === selL2))?.color || navy) : navy;
+                const maxCount = Math.max(...l4Items.map(x => x.count));
+                return (
+                  <div key={i} style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "8px" }}>
+                    <div style={{ fontSize: "11px", color: textDark, minWidth: "160px", lineHeight: 1.3 }}>{item.label}</div>
+                    <div style={{ flex: 1, height: "8px", background: paleNavy, borderRadius: "4px" }}>
+                      <div style={{ height: "100%", width: (item.count / maxCount * 100) + "%", background: barColor + "90", borderRadius: "4px" }} />
+                    </div>
+                    <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: "11px", color: textMid, minWidth: "40px", textAlign: "right" }}>{fmt(item.count)}</span>
+                  </div>
+                );
+              })}
+              <div style={{ marginTop: "10px", padding: "8px 10px", background: paleNavy, borderRadius: "6px", fontSize: "11px", color: textLight, fontStyle: "italic" }}>
+                ↳ Ogni nodo L4 si articola in 3–5 opzioni specifiche (L5), contribuendo al totale di ~703 scelte nell'albero.
+              </div>
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* Struttura albero complessiva */}
+      <div style={{ border: `1px solid ${paleNavy}`, borderRadius: "12px", padding: "1.25rem", marginBottom: "1.5rem", background: paleNavy }}>
+        <div style={{ fontSize: "13px", fontWeight: 600, color: navy, marginBottom: "12px" }}>Struttura complessiva dell'albero di categorizzazione</div>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(5, 1fr)", gap: "8px" }}>
+          {[
+            { level: "L1", label: "Macro-categorie", count: 3, color: navy, note: "Tripletta fissa" },
+            { level: "L2", label: "Sotto-categorie", count: 9, color: orange, note: "3 per macro" },
+            { level: "L3", label: "Argomenti", count: 28, color: midBlue, note: "3–4 per L2" },
+            { level: "L4", label: "Dettagli", count: 93, color: "#2a6a5a", note: "3–5 per L3" },
+            { level: "L5", label: "Opzioni specifiche", count: "~570", color: "#7a4a9a", note: "3–5 per L4" },
+          ].map((row, i) => (
+            <div key={i} style={{ background: white, borderRadius: "10px", padding: "14px", borderTop: `3px solid ${row.color}`, textAlign: "center" }}>
+              <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: "11px", fontWeight: 700, color: row.color, marginBottom: "4px" }}>{row.level}</div>
+              <div style={{ fontSize: "22px", fontWeight: 700, color: row.color, fontFamily: "'JetBrains Mono', monospace" }}>{row.count}</div>
+              <div style={{ fontSize: "11px", fontWeight: 600, color: navy, margin: "4px 0 2px", lineHeight: 1.3 }}>{row.label}</div>
+              <div style={{ fontSize: "10px", color: textLight }}>{row.note}</div>
+            </div>
+          ))}
+        </div>
+        <div style={{ marginTop: "14px", fontSize: "12px", color: textMid, textAlign: "center" }}>
+          Totale opzioni nell'albero: <strong style={{ color: navy }}>~703</strong> — ogni conversazione segue un percorso univoco L1 → L2 → L3 → L4 → L5
+        </div>
+      </div>
+
+      {/* Scheda Operatore Demo */}
+      <div style={{ marginBottom: "1.5rem" }}>
+        <div style={{ fontSize: "11px", fontFamily: "'JetBrains Mono', monospace", color: textLight, letterSpacing: "0.8px", marginBottom: "10px" }}>SIMULAZIONE INTERATTIVA — SCHEDA DI CATEGORIZZAZIONE OPERATORE</div>
+        <SchedaOperatore />
+      </div>
+
+      {/* Top L3 bar chart */}
+      <div style={{ border: `1px solid ${paleNavy}`, borderRadius: "12px", padding: "1.25rem", marginBottom: "1.5rem" }}>
+        <div style={{ fontSize: "14px", fontWeight: 600, color: navy, marginBottom: "4px" }}>Top argomenti (Livello 3) — volumi simulati</div>
+        <div style={{ fontSize: "12px", color: textMid, marginBottom: "14px" }}>I 12 argomenti di terzo livello con più conversazioni associate, colorati per macro-categoria</div>
+        <ResponsiveContainer width="100%" height={340}>
+          <BarChart data={topL3catData} layout="vertical" margin={{ left: 10, right: 16 }}>
+            <CartesianGrid strokeDasharray="3 3" stroke={paleNavy} horizontal={false} />
+            <XAxis type="number" tick={{ fill: textLight, fontSize: 11 }} axisLine={false} tickLine={false} />
+            <YAxis type="category" dataKey="label" tick={{ fill: textDark, fontSize: 11 }} width={185} axisLine={false} tickLine={false} />
+            <Tooltip content={<CT />} />
+            <Bar dataKey="count" name="Conversazioni" radius={[0, 4, 4, 0]} barSize={16}>
+              {topL3catData.map((entry, index) => (
+                <Cell key={`cell-${index}`} fill={entry.l1Color} />
+              ))}
+            </Bar>
+          </BarChart>
+        </ResponsiveContainer>
+        <div style={{ display: "flex", gap: "16px", marginTop: "12px", justifyContent: "center", flexWrap: "wrap" }}>
+          {catGEDOCL1.map(c => (
+            <div key={c.id} style={{ display: "flex", alignItems: "center", gap: "6px" }}>
+              <div style={{ width: 10, height: 10, borderRadius: "2px", background: c.color }} />
+              <span style={{ fontSize: "12px", color: textMid }}>{c.label}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Insight box */}
+      <div style={{ background: paleNavy, borderRadius: "10px", padding: "1rem 1.25rem", fontSize: "13px", color: navy, lineHeight: 1.7, borderLeft: `4px solid ${navy}` }}>
+        <strong>Il 49,1% delle conversazioni ricade nella Gestione Documentale</strong>, con creazione/ricerca di documenti e gestione fascicoli come argomenti dominanti. La Protocollazione e Conformità pesa il 32,5%, concentrata su protocollo in entrata/uscita e firma digitale (PAdES e CAdES). Il restante 18,4% riguarda Ruoli e Supporto tecnico. <strong>L'albero a 5 livelli con ~703 opzioni</strong> consente di identificare con precisione le micro-aree dove il voicebot può essere migliorato — ad esempio, "Fascicolo facile da ricercare" e "Firma massiva per tipologia" emergono come topic frequenti con bassa gestione autonoma del bot.
+      </div>
+    </div>
+  );
+}
+
 // ═══ AI CHAT COMPONENT ═══
 function AiChat() {
   const [isOpen, setIsOpen] = useState(false);
@@ -1150,6 +1669,9 @@ export default function App() {
             <strong>Le azioni 1 e 2 hanno il maggior impatto immediato</strong> e possono essere implementate entro 2-4 settimane. Le azioni 3 e 4 richiedono un'integrazione tecnica più strutturata ma portano benefici duraturi sull'autonomia del bot. L'azione 5 è il passo abilitante per trasformare il voicebot in un vero assistente aziendale connesso ai dati in tempo reale.
           </div>
         </div>
+
+        {/* ═══ 8. CATEGORIZZAZIONE ═══ */}
+        <CategorizzazioneSection />
 
       </div>
 
